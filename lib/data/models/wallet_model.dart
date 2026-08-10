@@ -22,18 +22,18 @@ abstract class WalletModel with _$WalletModel {
       _$WalletModelFromJson(json);
 
   WalletEntity toEntity() => WalletEntity(
-        id: id,
-        balance: balance,
-        currency: currency,
-        userId: userId,
-        lastUpdated: lastUpdated,
-      );
+    id: id,
+    balance: balance,
+    currency: currency,
+    userId: userId,
+    lastUpdated: lastUpdated,
+  );
 
   static WalletModel fromEntity(WalletEntity entity) => WalletModel(
-        id: entity.id,
-        balance: entity.balance,
-        currency: entity.currency,
-        userId: entity.userId,
-        lastUpdated: entity.lastUpdated,
-      );
+    id: entity.id,
+    balance: entity.balance,
+    currency: entity.currency,
+    userId: entity.userId,
+    lastUpdated: entity.lastUpdated,
+  );
 }

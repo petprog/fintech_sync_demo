@@ -7,7 +7,9 @@ import '../entities/user_entity.dart';
 abstract class AuthRepository {
   /// Sign in with email and password.
   Future<Either<Failure, UserEntity>> signInWithEmail(
-      String email, String password);
+    String email,
+    String password,
+  );
 
   /// Sign in with Google.
   Future<Either<Failure, UserEntity>> signInWithGoogle();
@@ -17,7 +19,9 @@ abstract class AuthRepository {
 
   /// Upgrade an anonymous account to a full account.
   Future<Either<Failure, UserEntity>> upgradeAnonymousAccount(
-      String email, String password);
+    String email,
+    String password,
+  );
 
   /// Sign out and clear tokens.
   Future<Either<Failure, Unit>> signOut();

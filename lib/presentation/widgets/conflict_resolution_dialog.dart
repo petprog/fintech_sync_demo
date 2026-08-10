@@ -56,10 +56,7 @@ class ConflictResolutionDialog extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Sync Conflict',
-                        style: theme.textTheme.titleMedium,
-                      ),
+                      Text('Sync Conflict', style: theme.textTheme.titleMedium),
                       Text(
                         'This transaction was modified on another device',
                         style: theme.textTheme.bodySmall,
@@ -72,10 +69,12 @@ class ConflictResolutionDialog extends StatelessWidget {
             const SizedBox(height: 24),
 
             // ─── Conflicting Fields ─────────────────────────────────
-            ...conflictingFields.map((field) => Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: _buildFieldComparison(theme, field),
-                )),
+            ...conflictingFields.map(
+              (field) => Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: _buildFieldComparison(theme, field),
+              ),
+            ),
 
             const SizedBox(height: 16),
 
@@ -118,9 +117,7 @@ class ConflictResolutionDialog extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppTheme.syncConflict.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: AppTheme.syncConflict.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,8 +136,7 @@ class ConflictResolutionDialog extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Your version',
-                        style: theme.textTheme.bodySmall),
+                    Text('Your version', style: theme.textTheme.bodySmall),
                     const SizedBox(height: 4),
                     Text(
                       localValue,
@@ -159,8 +155,7 @@ class ConflictResolutionDialog extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('Server version',
-                        style: theme.textTheme.bodySmall),
+                    Text('Server version', style: theme.textTheme.bodySmall),
                     const SizedBox(height: 4),
                     Text(
                       serverValue,

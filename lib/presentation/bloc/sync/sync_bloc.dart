@@ -90,8 +90,12 @@ class SyncBlocConflict extends SyncBlocState {
   });
 
   @override
-  List<Object?> get props =>
-      [entityId, localData, serverData, conflictingFields];
+  List<Object?> get props => [
+    entityId,
+    localData,
+    serverData,
+    conflictingFields,
+  ];
 }
 
 class SyncBlocError extends SyncBlocState {
@@ -142,8 +146,7 @@ class SyncBloc extends Bloc<SyncEvent, SyncBlocState> {
     });
   }
 
-  void _onManualTrigger(
-      SyncManualTrigger event, Emitter<SyncBlocState> emit) {
+  void _onManualTrigger(SyncManualTrigger event, Emitter<SyncBlocState> emit) {
     _syncEngine.drainQueue();
   }
 
@@ -156,30 +159,31 @@ class SyncBloc extends Bloc<SyncEvent, SyncBlocState> {
   void _onStateUpdated(SyncStateUpdated event, Emitter<SyncBlocState> emit) {
     final syncState = event.syncState;
     syncState.when(
-      idle: (queueDepth, lastSyncDuration) => emit(SyncBlocIdle(
-        queueDepth: queueDepth,
-        lastSyncDuration: lastSyncDuration,
-      )),
-      syncing: (remaining, total, currentEntityId) => emit(SyncBlocSyncing(
-        remaining: remaining,
-        total: total,
-        currentEntityId: currentEntityId,
-      )),
-      completed: (duration, syncedCount) => emit(SyncBlocCompleted(
-        duration: duration,
-        syncedCount: syncedCount,
-      )),
-      conflict: (entityId, localData, serverData, conflictingFields) =>
-          emit(SyncBlocConflict(
-        entityId: entityId,
-        localData: localData,
-        serverData: serverData,
-        conflictingFields: conflictingFields,
-      )),
-      error: (message, queueDepth) => emit(SyncBlocError(
-        message: message,
-        queueDepth: queueDepth,
-      )),
+      idle: (queueDepth, lastSyncDuration) => emit(
+        SyncBlocIdle(
+          queueDepth: queueDepth,
+          lastSyncDuration: lastSyncDuration,
+        ),
+      ),
+      syncing: (remaining, total, currentEntityId) => emit(
+        SyncBlocSyncing(
+          remaining: remaining,
+          total: total,
+          currentEntityId: currentEntityId,
+        ),
+      ),
+      completed: (duration, syncedCount) =>
+          emit(SyncBlocCompleted(duration: duration, syncedCount: syncedCount)),
+      conflict: (entityId, localData, serverData, conflictingFields) => emit(
+        SyncBlocConflict(
+          entityId: entityId,
+          localData: localData,
+          serverData: serverData,
+          conflictingFields: conflictingFields,
+        ),
+      ),
+      error: (message, queueDepth) =>
+          emit(SyncBlocError(message: message, queueDepth: queueDepth)),
     );
   }
 

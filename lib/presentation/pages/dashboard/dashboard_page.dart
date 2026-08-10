@@ -84,28 +84,32 @@ class DashboardPage extends StatelessWidget {
             Row(
               children: [
                 _buildQuickAction(
-                  context, theme,
+                  context,
+                  theme,
                   icon: Icons.add,
                   label: 'Send',
                   color: AppTheme.syncSynced,
                 ),
                 const SizedBox(width: 12),
                 _buildQuickAction(
-                  context, theme,
+                  context,
+                  theme,
                   icon: Icons.arrow_downward,
                   label: 'Receive',
                   color: AppTheme.syncSyncing,
                 ),
                 const SizedBox(width: 12),
                 _buildQuickAction(
-                  context, theme,
+                  context,
+                  theme,
                   icon: Icons.history,
                   label: 'History',
                   color: AppTheme.syncPending,
                 ),
                 const SizedBox(width: 12),
                 _buildQuickAction(
-                  context, theme,
+                  context,
+                  theme,
                   icon: Icons.more_horiz,
                   label: 'More',
                   color: AppTheme.syncConflict,
@@ -118,10 +122,7 @@ class DashboardPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Recent Transactions',
-                  style: theme.textTheme.titleLarge,
-                ),
+                Text('Recent Transactions', style: theme.textTheme.titleLarge),
                 TextButton(
                   onPressed: () {
                     // Navigate to full transactions list
@@ -151,7 +152,9 @@ class DashboardPage extends StatelessWidget {
                       child: Text(
                         'No transactions yet',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.5,
+                          ),
                         ),
                       ),
                     ),
@@ -168,10 +171,9 @@ class DashboardPage extends StatelessWidget {
                   ),
                   child: Column(
                     children: recentTx
-                        .map((tx) => TransactionRow(
-                              transaction: tx,
-                              onTap: () {},
-                            ))
+                        .map(
+                          (tx) => TransactionRow(transaction: tx, onTap: () {}),
+                        )
                         .toList(),
                   ),
                 );

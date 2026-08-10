@@ -83,10 +83,7 @@ class SettingsPage extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: const Text('App Version'),
-            trailing: Text(
-              '1.0.0',
-              style: theme.textTheme.bodySmall,
-            ),
+            trailing: Text('1.0.0', style: theme.textTheme.bodySmall),
           ),
 
           // ─── Sign Out ─────────────────────────────────────────────
@@ -128,9 +125,7 @@ class SettingsPage extends StatelessWidget {
       builder: (context, themeMode) {
         return ListTile(
           leading: Icon(
-            themeMode == ThemeMode.dark
-                ? Icons.dark_mode
-                : Icons.light_mode,
+            themeMode == ThemeMode.dark ? Icons.dark_mode : Icons.light_mode,
           ),
           title: const Text('Dark Mode'),
           trailing: Switch(
@@ -155,18 +150,9 @@ class SettingsPage extends StatelessWidget {
             value: currentLocale,
             underline: const SizedBox.shrink(),
             items: const [
-              DropdownMenuItem(
-                value: Locale('en'),
-                child: Text('English'),
-              ),
-              DropdownMenuItem(
-                value: Locale('fr'),
-                child: Text('Français'),
-              ),
-              DropdownMenuItem(
-                value: Locale('ar'),
-                child: Text('العربية'),
-              ),
+              DropdownMenuItem(value: Locale('en'), child: Text('English')),
+              DropdownMenuItem(value: Locale('fr'), child: Text('Français')),
+              DropdownMenuItem(value: Locale('ar'), child: Text('العربية')),
             ],
             onChanged: (locale) {
               if (locale != null) {

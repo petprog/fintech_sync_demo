@@ -40,22 +40,22 @@ abstract class TransactionModel with _$TransactionModel {
 
   /// Convert to domain entity.
   TransactionEntity toEntity() => TransactionEntity(
-        id: id,
-        amount: amount,
-        currency: currency,
-        type: _parseTransactionType(type),
-        status: _parseTransactionStatus(status),
-        description: description,
-        note: note,
-        tags: tags,
-        counterparty: counterparty,
-        category: category,
-        createdAt: createdAt,
-        updatedAt: updatedAt,
-        syncStatus: _parseSyncStatus(syncStatus),
-        serverVersion: serverVersion,
-        walletId: walletId,
-      );
+    id: id,
+    amount: amount,
+    currency: currency,
+    type: _parseTransactionType(type),
+    status: _parseTransactionStatus(status),
+    description: description,
+    note: note,
+    tags: tags,
+    counterparty: counterparty,
+    category: category,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    syncStatus: _parseSyncStatus(syncStatus),
+    serverVersion: serverVersion,
+    walletId: walletId,
+  );
 
   /// Create from domain entity.
   static TransactionModel fromEntity(TransactionEntity entity) =>
@@ -77,11 +77,9 @@ abstract class TransactionModel with _$TransactionModel {
         walletId: entity.walletId,
       );
 
-  static TransactionType _parseTransactionType(String type) =>
-      TransactionType.values.firstWhere(
-        (e) => e.name == type,
-        orElse: () => TransactionType.debit,
-      );
+  static TransactionType _parseTransactionType(String type) => TransactionType
+      .values
+      .firstWhere((e) => e.name == type, orElse: () => TransactionType.debit);
 
   static TransactionStatus _parseTransactionStatus(String status) =>
       TransactionStatus.values.firstWhere(
@@ -89,9 +87,6 @@ abstract class TransactionModel with _$TransactionModel {
         orElse: () => TransactionStatus.pending,
       );
 
-  static SyncStatus _parseSyncStatus(String status) =>
-      SyncStatus.values.firstWhere(
-        (e) => e.name == status,
-        orElse: () => SyncStatus.pending,
-      );
+  static SyncStatus _parseSyncStatus(String status) => SyncStatus.values
+      .firstWhere((e) => e.name == status, orElse: () => SyncStatus.pending);
 }

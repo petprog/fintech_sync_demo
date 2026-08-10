@@ -9,7 +9,9 @@ import 'package:fintech_sync_demo/domain/repositories/transaction_repository.dar
 import 'package:fintech_sync_demo/domain/usecases/sync_pending_transactions_usecase.dart';
 
 class MockSyncRepository extends Mock implements SyncRepository {}
+
 class MockTransactionRepository extends Mock implements TransactionRepository {}
+
 class FakeTransactionEntity extends Fake implements TransactionEntity {}
 
 void main() {
@@ -54,22 +56,24 @@ void main() {
       return const Right(null);
     });
 
-    when(() => mockTxRepo.getTransactionById('tx-10'))
-        .thenAnswer((_) async => Right(tx));
+    when(
+      () => mockTxRepo.getTransactionById('tx-10'),
+    ).thenAnswer((_) async => Right(tx));
 
-    when(() => mockTxRepo.updateTransaction(any()))
-        .thenAnswer((invocation) async => Right(invocation.positionalArguments[0] as TransactionEntity));
+    when(() => mockTxRepo.updateTransaction(any())).thenAnswer(
+      (invocation) async =>
+          Right(invocation.positionalArguments[0] as TransactionEntity),
+    );
 
-    when(() => mockSyncRepo.markSynced(1))
-        .thenAnswer((_) async => const Right(unit));
+    when(
+      () => mockSyncRepo.markSynced(1),
+    ).thenAnswer((_) async => const Right(unit));
 
     final useCase = SyncPendingTransactionsUseCase(
       syncRepository: mockSyncRepo,
       transactionRepository: mockTxRepo,
-      pushToRemote: (entry) async => const SyncAttemptResult(
-        entityId: 'tx-10',
-        success: true,
-      ),
+      pushToRemote: (entry) async =>
+          const SyncAttemptResult(entityId: 'tx-10', success: true),
     );
 
     final result = await useCase();

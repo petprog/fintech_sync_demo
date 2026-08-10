@@ -52,9 +52,9 @@ class AppDatabase extends _$AppDatabase {
 
     if (cursor != null) {
       // Fetch the cursor transaction's createdAt for comparison
-      final cursorTx = await (select(transactionItems)
-            ..where((t) => t.id.equals(cursor)))
-          .getSingleOrNull();
+      final cursorTx = await (select(
+        transactionItems,
+      )..where((t) => t.id.equals(cursor))).getSingleOrNull();
       if (cursorTx != null) {
         query.where((t) => t.createdAt.isSmallerThanValue(cursorTx.createdAt));
       }
@@ -65,21 +65,23 @@ class AppDatabase extends _$AppDatabase {
 
   /// Get a single transaction by ID.
   Future<TransactionItem?> getTransactionById(String id) {
-    return (select(transactionItems)..where((t) => t.id.equals(id)))
-        .getSingleOrNull();
+    return (select(
+      transactionItems,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
   }
 
   /// Watch all transactions as a reactive stream.
   Stream<List<TransactionItem>> watchAllTransactions() {
-    return (select(transactionItems)
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
-        .watch();
+    return (select(
+      transactionItems,
+    )..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).watch();
   }
 
   /// Watch a single transaction by ID.
   Stream<TransactionItem?> watchTransactionById(String id) {
-    return (select(transactionItems)..where((t) => t.id.equals(id)))
-        .watchSingleOrNull();
+    return (select(
+      transactionItems,
+    )..where((t) => t.id.equals(id))).watchSingleOrNull();
   }
 
   /// Insert or update a transaction (upsert).
@@ -120,22 +122,22 @@ class AppDatabase extends _$AppDatabase {
 
   /// Remove a sync queue entry after successful sync.
   Future<int> removeSyncEntry(int localSequence) {
-    return (delete(syncQueueItems)
-          ..where((s) => s.localSequence.equals(localSequence)))
-        .go();
+    return (delete(
+      syncQueueItems,
+    )..where((s) => s.localSequence.equals(localSequence))).go();
   }
 
   /// Increment retry count for a failed sync entry.
   Future<void> incrementRetryCount(int localSequence) async {
-    final entry = await (select(syncQueueItems)
-          ..where((s) => s.localSequence.equals(localSequence)))
-        .getSingleOrNull();
+    final entry = await (select(
+      syncQueueItems,
+    )..where((s) => s.localSequence.equals(localSequence))).getSingleOrNull();
     if (entry != null) {
-      await (update(syncQueueItems)
-            ..where((s) => s.localSequence.equals(localSequence)))
-          .write(SyncQueueItemsCompanion(
-        retryCount: Value(entry.retryCount + 1),
-      ));
+      await (update(
+        syncQueueItems,
+      )..where((s) => s.localSequence.equals(localSequence))).write(
+        SyncQueueItemsCompanion(retryCount: Value(entry.retryCount + 1)),
+      );
     }
   }
 
@@ -156,9 +158,9 @@ class AppDatabase extends _$AppDatabase {
 
   /// Get all pending sync entries.
   Future<List<SyncQueueItem>> getAllSyncEntries() {
-    return (select(syncQueueItems)
-          ..orderBy([(s) => OrderingTerm.asc(s.localSequence)]))
-        .get();
+    return (select(
+      syncQueueItems,
+    )..orderBy([(s) => OrderingTerm.asc(s.localSequence)])).get();
   }
 
   // ─── Wallet Queries ───────────────────────────────────────────────────

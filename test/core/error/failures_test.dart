@@ -35,7 +35,12 @@ void main() {
 
       expect(failure.entityId, 'tx-123');
       expect(failure.type, SyncFailureType.conflict);
-      expect(failure.props, ['Conflict occurred', null, 'tx-123', SyncFailureType.conflict]);
+      expect(failure.props, [
+        'Conflict occurred',
+        null,
+        'tx-123',
+        SyncFailureType.conflict,
+      ]);
     });
 
     test('PlatformFailure equality', () {

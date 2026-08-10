@@ -39,29 +39,55 @@ class MockTransactionDatasource {
   /// Seed with 100+ mock transactions for pagination testing.
   void _seedData() {
     final categories = [
-      'food', 'transport', 'entertainment', 'utilities', 'shopping',
-      'salary', 'transfer', 'general'
+      'food',
+      'transport',
+      'entertainment',
+      'utilities',
+      'shopping',
+      'salary',
+      'transfer',
+      'general',
     ];
     final counterparties = [
-      'Uber', 'Netflix', 'Spotify', 'Amazon', 'Jumia',
-      'MTN', 'DSTV', 'Shell', 'Shoprite', 'KFC',
-      'Bolt', 'Kuda Bank', 'Paystack', 'Flutterwave', 'PiggyVest',
+      'Uber',
+      'Netflix',
+      'Spotify',
+      'Amazon',
+      'Jumia',
+      'MTN',
+      'DSTV',
+      'Shell',
+      'Shoprite',
+      'KFC',
+      'Bolt',
+      'Kuda Bank',
+      'Paystack',
+      'Flutterwave',
+      'PiggyVest',
     ];
     final descriptions = [
-      'Ride to work', 'Monthly subscription', 'Grocery shopping',
-      'Electricity bill', 'Online purchase', 'Salary credit',
-      'Money transfer', 'Restaurant bill', 'Fuel purchase',
-      'Weekly savings', 'Insurance premium', 'Phone top-up',
+      'Ride to work',
+      'Monthly subscription',
+      'Grocery shopping',
+      'Electricity bill',
+      'Online purchase',
+      'Salary credit',
+      'Money transfer',
+      'Restaurant bill',
+      'Fuel purchase',
+      'Weekly savings',
+      'Insurance premium',
+      'Phone top-up',
     ];
 
     for (var i = 0; i < 120; i++) {
       final id = _uuid.v4();
       final isCredit = _random.nextDouble() > 0.6;
-      final amount =
-          (_random.nextDouble() * 50000 + 100).roundToDouble();
+      final amount = (_random.nextDouble() * 50000 + 100).roundToDouble();
       final daysAgo = _random.nextInt(90);
-      final createdAt =
-          DateTime.now().subtract(Duration(days: daysAgo, hours: _random.nextInt(24)));
+      final createdAt = DateTime.now().subtract(
+        Duration(days: daysAgo, hours: _random.nextInt(24)),
+      );
 
       _serverStore[id] = {
         'id': id,
@@ -90,14 +116,14 @@ class MockTransactionDatasource {
     int limit = 30,
   }) async {
     // Simulate 300-800ms network latency
-    await Future.delayed(
-      Duration(milliseconds: 300 + _random.nextInt(500)),
-    );
+    await Future.delayed(Duration(milliseconds: 300 + _random.nextInt(500)));
 
     final allTx = _serverStore.values.toList()
-      ..sort((a, b) =>
-          DateTime.parse(b['created_at'] as String)
-              .compareTo(DateTime.parse(a['created_at'] as String)));
+      ..sort(
+        (a, b) => DateTime.parse(
+          b['created_at'] as String,
+        ).compareTo(DateTime.parse(a['created_at'] as String)),
+      );
 
     var startIndex = 0;
     if (cursor != null) {
@@ -124,9 +150,7 @@ class MockTransactionDatasource {
     required String idempotencyKey,
   }) async {
     // Simulate network latency
-    await Future.delayed(
-      Duration(milliseconds: 200 + _random.nextInt(300)),
-    );
+    await Future.delayed(Duration(milliseconds: 200 + _random.nextInt(300)));
 
     // ── Idempotency check ──────────────────────────────────────────────
     if (_processedIdempotencyKeys.contains(idempotencyKey)) {
@@ -149,7 +173,8 @@ class MockTransactionDatasource {
         'conflict': true,
         'server_data': _serverStore[entityId],
         'server_version': currentServerVersion,
-        'message': 'Version conflict: expected $lastKnownServerVersion, '
+        'message':
+            'Version conflict: expected $lastKnownServerVersion, '
             'server has $currentServerVersion',
       };
     }
@@ -159,7 +184,8 @@ class MockTransactionDatasource {
     if (_random.nextDouble() < 0.15 && mutationType == 'update') {
       // Server modified the record (e.g., webhook changed status)
       final serverData = Map<String, dynamic>.from(
-          _serverStore[entityId] ?? payload);
+        _serverStore[entityId] ?? payload,
+      );
       serverData['status'] = 'completed'; // Webhook update
       serverData['server_version'] = currentServerVersion + 1;
       serverData['updated_at'] = DateTime.now().toIso8601String();

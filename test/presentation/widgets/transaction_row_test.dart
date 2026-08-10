@@ -34,40 +34,41 @@ void main() {
     syncStatus: SyncStatus.pending,
   );
 
-  testWidgets('TransactionRow renders credit transaction with positive amount prefix',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: TransactionRow(transaction: creditTx),
+  testWidgets(
+    'TransactionRow renders credit transaction with positive amount prefix',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: TransactionRow(transaction: creditTx)),
         ),
-      ),
-    );
+      );
 
-    expect(find.text('Salary Payment'), findsOneWidget);
-    expect(find.text('Acme Corp'), findsOneWidget);
-    expect(find.text('+₦15000.00'), findsOneWidget);
-    expect(find.text('SYNCED'), findsOneWidget);
-  });
+      expect(find.text('Salary Payment'), findsOneWidget);
+      expect(find.text('Acme Corp'), findsOneWidget);
+      expect(find.text('+₦15000.00'), findsOneWidget);
+      expect(find.text('SYNCED'), findsOneWidget);
+    },
+  );
 
-  testWidgets('TransactionRow renders debit transaction with negative amount prefix',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: TransactionRow(transaction: debitTx),
+  testWidgets(
+    'TransactionRow renders debit transaction with negative amount prefix',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: TransactionRow(transaction: debitTx)),
         ),
-      ),
-    );
+      );
 
-    expect(find.text('Dinner at Restaurant'), findsOneWidget);
-    expect(find.text('KFC'), findsOneWidget);
-    expect(find.text('-₦3200.00'), findsOneWidget);
-    expect(find.text('PENDING'), findsOneWidget);
-  });
+      expect(find.text('Dinner at Restaurant'), findsOneWidget);
+      expect(find.text('KFC'), findsOneWidget);
+      expect(find.text('-₦3200.00'), findsOneWidget);
+      expect(find.text('PENDING'), findsOneWidget);
+    },
+  );
 
-  testWidgets('TransactionRow invokes onTap callback when pressed',
-      (WidgetTester tester) async {
+  testWidgets('TransactionRow invokes onTap callback when pressed', (
+    WidgetTester tester,
+  ) async {
     bool tapped = false;
 
     await tester.pumpWidget(

@@ -15,16 +15,17 @@ class TransactionItems extends Table {
   RealColumn get amount => real()();
   TextColumn get currency => text().withDefault(const Constant('NGN'))();
   TextColumn get type => text()(); // 'credit' or 'debit'
-  TextColumn get status => text()(); // 'pending', 'completed', 'failed', 'refunded'
+  TextColumn get status =>
+      text()(); // 'pending', 'completed', 'failed', 'refunded'
   TextColumn get description => text()();
   TextColumn get note => text().withDefault(const Constant(''))();
-  TextColumn get tags => text().withDefault(const Constant('[]'))(); // JSON array
+  TextColumn get tags =>
+      text().withDefault(const Constant('[]'))(); // JSON array
   TextColumn get counterparty => text().withDefault(const Constant(''))();
   TextColumn get category => text().withDefault(const Constant('general'))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
-  TextColumn get syncStatus =>
-      text().withDefault(const Constant('synced'))();
+  TextColumn get syncStatus => text().withDefault(const Constant('synced'))();
   IntColumn get serverVersion => integer().withDefault(const Constant(0))();
   TextColumn get walletId => text().nullable()();
 

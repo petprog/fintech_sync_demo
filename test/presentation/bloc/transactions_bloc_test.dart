@@ -40,10 +40,15 @@ void main() {
     blocTest<TransactionsBloc, TransactionsState>(
       'emits updated state when TransactionsLoadRequested succeeds',
       build: () {
-        when(() => mockTxRepo.getTransactions(cursor: any(named: 'cursor'), limit: any(named: 'limit')))
-            .thenAnswer((_) async => Right(testTxs));
-        when(() => mockTxRepo.watchTransactions())
-            .thenAnswer((_) => Stream.value(testTxs));
+        when(
+          () => mockTxRepo.getTransactions(
+            cursor: any(named: 'cursor'),
+            limit: any(named: 'limit'),
+          ),
+        ).thenAnswer((_) async => Right(testTxs));
+        when(
+          () => mockTxRepo.watchTransactions(),
+        ).thenAnswer((_) => Stream.value(testTxs));
         return TransactionsBloc(mockTxRepo);
       },
       act: (bloc) => bloc.add(TransactionsLoadRequested()),

@@ -23,23 +23,23 @@ abstract class UserModel with _$UserModel {
       _$UserModelFromJson(json);
 
   UserEntity toEntity() => UserEntity(
-        id: id,
-        email: email,
-        displayName: displayName,
-        photoUrl: photoUrl,
-        authProvider: AuthProvider.values.firstWhere(
-          (e) => e.name == authProvider,
-          orElse: () => AuthProvider.email,
-        ),
-        isAnonymous: isAnonymous,
-      );
+    id: id,
+    email: email,
+    displayName: displayName,
+    photoUrl: photoUrl,
+    authProvider: AuthProvider.values.firstWhere(
+      (e) => e.name == authProvider,
+      orElse: () => AuthProvider.email,
+    ),
+    isAnonymous: isAnonymous,
+  );
 
   static UserModel fromEntity(UserEntity entity) => UserModel(
-        id: entity.id,
-        email: entity.email,
-        displayName: entity.displayName,
-        photoUrl: entity.photoUrl,
-        authProvider: entity.authProvider.name,
-        isAnonymous: entity.isAnonymous,
-      );
+    id: entity.id,
+    email: entity.email,
+    displayName: entity.displayName,
+    photoUrl: entity.photoUrl,
+    authProvider: entity.authProvider.name,
+    isAnonymous: entity.isAnonymous,
+  );
 }

@@ -31,7 +31,9 @@ class HiveCacheDatasource {
 
   Box get _box {
     if (_preferencesBox == null || !_preferencesBox!.isOpen) {
-      throw StateError('Hive preferences box not initialized. Call init() first.');
+      throw StateError(
+        'Hive preferences box not initialized. Call init() first.',
+      );
     }
     return _preferencesBox!;
   }

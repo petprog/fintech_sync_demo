@@ -40,7 +40,10 @@ void main() {
     });
 
     test('CurrencyFormatter.formatCompact formats compact currency', () {
-      final compact = CurrencyFormatter.formatCompact(1500000.0, currencyCode: 'NGN');
+      final compact = CurrencyFormatter.formatCompact(
+        1500000.0,
+        currencyCode: 'NGN',
+      );
       expect(compact, contains('₦'));
       expect(compact, contains('1.5M'));
     });

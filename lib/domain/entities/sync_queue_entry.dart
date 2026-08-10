@@ -3,10 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'sync_queue_entry.freezed.dart';
 
 /// Mutation type for sync queue entries.
-enum MutationType {
-  create,
-  update,
-}
+enum MutationType { create, update }
 
 /// A queued mutation waiting to be synced to the server (Outbox pattern).
 ///

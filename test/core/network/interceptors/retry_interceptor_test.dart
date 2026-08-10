@@ -4,10 +4,10 @@ import 'package:mocktail/mocktail.dart';
 
 import 'package:fintech_sync_demo/core/network/interceptors/retry_interceptor.dart';
 
-class MockErrorInterceptorHandler extends Mock implements ErrorInterceptorHandler {}
+class MockErrorInterceptorHandler extends Mock
+    implements ErrorInterceptorHandler {}
 
 void main() {
-
   group('RetryInterceptor', () {
     test('does not retry when response is 400 Bad Request', () async {
       final interceptor = RetryInterceptor(maxRetries: 3);

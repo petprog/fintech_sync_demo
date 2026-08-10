@@ -39,7 +39,8 @@ class RetryInterceptor extends Interceptor {
     // Calculate delay with exponential backoff + jitter
     final baseDelay = initialDelay.inMilliseconds * pow(2, attempt);
     final cappedDelay = min(baseDelay, maxDelay.inMilliseconds);
-    final jitteredDelay = (cappedDelay * (0.5 + _random.nextDouble() * 0.5)).toInt();
+    final jitteredDelay = (cappedDelay * (0.5 + _random.nextDouble() * 0.5))
+        .toInt();
 
     await Future<void>.delayed(Duration(milliseconds: jitteredDelay));
 
@@ -47,9 +48,7 @@ class RetryInterceptor extends Interceptor {
     try {
       err.requestOptions.extra['retryAttempt'] = attempt + 1;
 
-      final dio = Dio(BaseOptions(
-        baseUrl: err.requestOptions.baseUrl,
-      ));
+      final dio = Dio(BaseOptions(baseUrl: err.requestOptions.baseUrl));
 
       final response = await dio.request(
         err.requestOptions.path,

@@ -49,10 +49,10 @@ class SyncPendingTransactionsUseCase {
     required SyncRepository syncRepository,
     required TransactionRepository transactionRepository,
     required Future<SyncAttemptResult> Function(SyncQueueEntry entry)
-        pushToRemote,
-  })  : _syncRepository = syncRepository,
-        _transactionRepository = transactionRepository,
-        _pushToRemote = pushToRemote;
+    pushToRemote,
+  }) : _syncRepository = syncRepository,
+       _transactionRepository = transactionRepository,
+       _pushToRemote = pushToRemote;
 
   /// Drain the queue, syncing entries one at a time in FIFO order.
   ///
@@ -75,16 +75,14 @@ class SyncPendingTransactionsUseCase {
         // Get the next entry from the queue (oldest first by localSequence)
         final entryResult = await _syncRepository.dequeueNext();
 
-        final entry = entryResult.fold(
-          (failure) => null,
-          (entry) => entry,
-        );
+        final entry = entryResult.fold((failure) => null, (entry) => entry);
 
         if (entry == null) break; // Queue is empty
 
         // ── Update the transaction's sync status to "syncing" ──────────
-        final txResult =
-            await _transactionRepository.getTransactionById(entry.entityId);
+        final txResult = await _transactionRepository.getTransactionById(
+          entry.entityId,
+        );
         txResult.fold(
           (failure) {}, // Transaction might have been deleted locally
           (transaction) async {
@@ -103,63 +101,61 @@ class SyncPendingTransactionsUseCase {
             // Remove from queue and mark transaction as synced
             await _syncRepository.markSynced(entry.localSequence);
 
-            final currentTx = await _transactionRepository
-                .getTransactionById(entry.entityId);
-            currentTx.fold(
-              (failure) {},
-              (transaction) async {
-                await _transactionRepository.updateTransaction(
-                  transaction.copyWith(
-                    syncStatus: SyncStatus.synced,
-                    serverVersion: entry.lastKnownServerVersion + 1,
-                  ),
-                );
-              },
+            final currentTx = await _transactionRepository.getTransactionById(
+              entry.entityId,
             );
+            currentTx.fold((failure) {}, (transaction) async {
+              await _transactionRepository.updateTransaction(
+                transaction.copyWith(
+                  syncStatus: SyncStatus.synced,
+                  serverVersion: entry.lastKnownServerVersion + 1,
+                ),
+              );
+            });
           } else if (result.isConflict) {
             // Mark transaction as conflicted — the SyncBloc will handle resolution
-            final currentTx = await _transactionRepository
-                .getTransactionById(entry.entityId);
-            currentTx.fold(
-              (failure) {},
-              (transaction) async {
-                await _transactionRepository.updateTransaction(
-                  transaction.copyWith(syncStatus: SyncStatus.conflict),
-                );
-              },
+            final currentTx = await _transactionRepository.getTransactionById(
+              entry.entityId,
             );
+            currentTx.fold((failure) {}, (transaction) async {
+              await _transactionRepository.updateTransaction(
+                transaction.copyWith(syncStatus: SyncStatus.conflict),
+              );
+            });
           } else {
             // Failed — increment retry count
             await _syncRepository.markFailed(entry.localSequence);
 
-            final currentTx = await _transactionRepository
-                .getTransactionById(entry.entityId);
-            currentTx.fold(
-              (failure) {},
-              (transaction) async {
-                await _transactionRepository.updateTransaction(
-                  transaction.copyWith(syncStatus: SyncStatus.failed),
-                );
-              },
+            final currentTx = await _transactionRepository.getTransactionById(
+              entry.entityId,
             );
+            currentTx.fold((failure) {}, (transaction) async {
+              await _transactionRepository.updateTransaction(
+                transaction.copyWith(syncStatus: SyncStatus.failed),
+              );
+            });
           }
         } catch (e) {
           // Network error during push — mark as failed for retry
           await _syncRepository.markFailed(entry.localSequence);
-          results.add(SyncAttemptResult(
-            entityId: entry.entityId,
-            success: false,
-            errorMessage: e.toString(),
-          ));
+          results.add(
+            SyncAttemptResult(
+              entityId: entry.entityId,
+              success: false,
+              errorMessage: e.toString(),
+            ),
+          );
         }
       }
 
       return Right(results);
     } catch (e) {
-      return Left(SyncFailure(
-        message: 'Sync queue drain failed: $e',
-        type: SyncFailureType.unknown,
-      ));
+      return Left(
+        SyncFailure(
+          message: 'Sync queue drain failed: $e',
+          type: SyncFailureType.unknown,
+        ),
+      );
     }
   }
 }

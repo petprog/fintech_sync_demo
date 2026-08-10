@@ -22,7 +22,10 @@ class SyncStatusChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: _statusColor.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: _statusColor.withValues(alpha: 0.3), width: 0.5),
+        border: Border.all(
+          color: _statusColor.withValues(alpha: 0.3),
+          width: 0.5,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

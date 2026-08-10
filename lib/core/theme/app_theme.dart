@@ -192,15 +192,10 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: _cardDark,
         labelStyle: textTheme.labelSmall!,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         side: const BorderSide(color: _divider, width: 0.5),
       ),
-      dividerTheme: const DividerThemeData(
-        color: _divider,
-        thickness: 0.5,
-      ),
+      dividerTheme: const DividerThemeData(color: _divider, thickness: 0.5),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: _surfaceDark,
         selectedItemColor: _accentGreen,
@@ -209,24 +204,19 @@ class AppTheme {
       snackBarTheme: SnackBarThemeData(
         backgroundColor: _cardDark,
         contentTextStyle: textTheme.bodyMedium,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         behavior: SnackBarBehavior.floating,
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: _surfaceDark,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     );
   }
 
   // ─── Light Theme ────────────────────────────────────────────────────
   static ThemeData get lightTheme {
-    final textTheme =
-        _buildTextTheme(_textPrimaryLight, _textSecondaryLight);
+    final textTheme = _buildTextTheme(_textPrimaryLight, _textSecondaryLight);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
@@ -299,9 +289,7 @@ class AppTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: _surfaceLight,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     );
   }

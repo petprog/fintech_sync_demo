@@ -101,9 +101,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
           if (kDebugMode)
             IconButton(
               icon: Icon(
-                _useOptimizedRendering
-                    ? Icons.speed
-                    : Icons.speed_outlined,
+                _useOptimizedRendering ? Icons.speed : Icons.speed_outlined,
                 color: _useOptimizedRendering
                     ? theme.colorScheme.primary
                     : theme.colorScheme.error,
@@ -175,7 +173,11 @@ class _TransactionsPageState extends State<TransactionsPage> {
           ),
           child: Row(
             children: [
-              Icon(Icons.bug_report, size: 14, color: theme.colorScheme.primary),
+              Icon(
+                Icons.bug_report,
+                size: 14,
+                color: theme.colorScheme.primary,
+              ),
               const SizedBox(width: 8),
               Text(
                 'Queue: $queueDepth pending',
@@ -215,8 +217,11 @@ class _TransactionsPageState extends State<TransactionsPage> {
   /// OPTIMIZED: Uses BlocSelector to only rebuild when transactions change,
   /// and wraps each row in a RepaintBoundary.
   Widget _buildOptimizedList(ThemeData theme) {
-    return BlocSelector<TransactionsBloc, TransactionsState,
-        List<TransactionEntity>>(
+    return BlocSelector<
+      TransactionsBloc,
+      TransactionsState,
+      List<TransactionEntity>
+    >(
       selector: (state) => state.transactions,
       builder: (context, transactions) {
         if (context.read<TransactionsBloc>().state.isLoading) {
@@ -229,9 +234,9 @@ class _TransactionsPageState extends State<TransactionsPage> {
 
         return RefreshIndicator(
           onRefresh: () async {
-            context
-                .read<TransactionsBloc>()
-                .add(TransactionsRefreshRequested());
+            context.read<TransactionsBloc>().add(
+              TransactionsRefreshRequested(),
+            );
           },
           child: ListView.builder(
             controller: _scrollController,
@@ -274,9 +279,9 @@ class _TransactionsPageState extends State<TransactionsPage> {
         // No RepaintBoundary — every row repaints together
         return RefreshIndicator(
           onRefresh: () async {
-            context
-                .read<TransactionsBloc>()
-                .add(TransactionsRefreshRequested());
+            context.read<TransactionsBloc>().add(
+              TransactionsRefreshRequested(),
+            );
           },
           child: ListView.builder(
             controller: _scrollController,

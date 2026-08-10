@@ -11,7 +11,9 @@ class AuthenticateUseCase {
   AuthenticateUseCase(this._repository);
 
   Future<Either<Failure, UserEntity>> signInWithEmail(
-      String email, String password) {
+    String email,
+    String password,
+  ) {
     return _repository.signInWithEmail(email, password);
   }
 

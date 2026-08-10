@@ -14,21 +14,22 @@ class AuthRepositoryImpl implements AuthRepository {
   final MockAuthDatasource _authDatasource;
   final SecureStorageDatasource _secureStorage;
 
-  AuthRepositoryImpl(
-    @Named('mock') this._authDatasource,
-    this._secureStorage,
-  );
+  AuthRepositoryImpl(@Named('mock') this._authDatasource, this._secureStorage);
 
   @override
   Future<Either<Failure, UserEntity>> signInWithEmail(
-      String email, String password) async {
+    String email,
+    String password,
+  ) async {
     try {
       final user = await _authDatasource.signInWithEmail(email, password);
       await _secureStorage.saveUserId(user.id);
       await _secureStorage.saveAccessToken(
-          'mock_token_${DateTime.now().millisecondsSinceEpoch}');
+        'mock_token_${DateTime.now().millisecondsSinceEpoch}',
+      );
       await _secureStorage.saveRefreshToken(
-          'mock_refresh_${DateTime.now().millisecondsSinceEpoch}');
+        'mock_refresh_${DateTime.now().millisecondsSinceEpoch}',
+      );
       return Right(user.toEntity());
     } catch (e) {
       return Left(AuthFailure(message: 'Sign in failed: $e'));
@@ -41,7 +42,8 @@ class AuthRepositoryImpl implements AuthRepository {
       final user = await _authDatasource.signInWithGoogle();
       await _secureStorage.saveUserId(user.id);
       await _secureStorage.saveAccessToken(
-          'mock_token_${DateTime.now().millisecondsSinceEpoch}');
+        'mock_token_${DateTime.now().millisecondsSinceEpoch}',
+      );
       return Right(user.toEntity());
     } catch (e) {
       return Left(AuthFailure(message: 'Google sign in failed: $e'));
@@ -61,7 +63,9 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, UserEntity>> upgradeAnonymousAccount(
-      String email, String password) async {
+    String email,
+    String password,
+  ) async {
     try {
       final user = await _authDatasource.upgradeAnonymous(email, password);
       return Right(user.toEntity());
@@ -83,9 +87,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Stream<UserEntity?> watchAuthState() {
-    return _authDatasource
-        .watchAuthState()
-        .map((user) => user?.toEntity());
+    return _authDatasource.watchAuthState().map((user) => user?.toEntity());
   }
 
   @override

@@ -26,11 +26,7 @@ abstract class Failure extends Equatable {
 class ServerFailure extends Failure {
   final int? statusCode;
 
-  const ServerFailure({
-    required super.message,
-    super.code,
-    this.statusCode,
-  });
+  const ServerFailure({required super.message, super.code, this.statusCode});
 
   @override
   List<Object?> get props => [message, code, statusCode];
@@ -43,10 +39,7 @@ class CacheFailure extends Failure {
 
 /// Device is offline or network is unreachable.
 class NetworkFailure extends Failure {
-  const NetworkFailure({
-    super.message = 'No internet connection',
-    super.code,
-  });
+  const NetworkFailure({super.message = 'No internet connection', super.code});
 }
 
 /// Authentication or authorization error.

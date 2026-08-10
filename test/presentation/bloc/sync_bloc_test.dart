@@ -15,8 +15,9 @@ void main() {
     mockSyncEngine = MockSyncEngine();
     when(() => mockSyncEngine.start()).thenAnswer((_) {});
     when(() => mockSyncEngine.stop()).thenAnswer((_) {});
-    when(() => mockSyncEngine.stateStream)
-        .thenAnswer((_) => Stream.value(const SyncState.idle(queueDepth: 0)));
+    when(
+      () => mockSyncEngine.stateStream,
+    ).thenAnswer((_) => Stream.value(const SyncState.idle(queueDepth: 0)));
     when(() => mockSyncEngine.drainQueue()).thenAnswer((_) async {});
     when(() => mockSyncEngine.dispose()).thenAnswer((_) {});
   });
@@ -32,9 +33,7 @@ void main() {
       'emits [SyncBlocIdle] when SyncStarted is added and stateStream emits idle',
       build: () => SyncBloc(mockSyncEngine),
       act: (bloc) => bloc.add(SyncStarted()),
-      expect: () => [
-        const SyncBlocIdle(queueDepth: 0),
-      ],
+      expect: () => [const SyncBlocIdle(queueDepth: 0)],
       verify: (_) {
         verify(() => mockSyncEngine.start()).called(1);
       },

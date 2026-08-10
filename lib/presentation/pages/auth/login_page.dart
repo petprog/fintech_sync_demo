@@ -49,9 +49,9 @@ class _LoginPageState extends State<LoginPage>
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is AuthError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.message)));
           }
         },
         child: SafeArea(
@@ -156,11 +156,11 @@ class _LoginPageState extends State<LoginPage>
                             : () {
                                 if (_formKey.currentState!.validate()) {
                                   context.read<AuthBloc>().add(
-                                        AuthSignInWithEmailRequested(
-                                          _emailController.text,
-                                          _passwordController.text,
-                                        ),
-                                      );
+                                    AuthSignInWithEmailRequested(
+                                      _emailController.text,
+                                      _passwordController.text,
+                                    ),
+                                  );
                                 }
                               },
                         child: isLoading
@@ -183,10 +183,7 @@ class _LoginPageState extends State<LoginPage>
                       const Expanded(child: Divider()),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          'or',
-                          style: theme.textTheme.bodySmall,
-                        ),
+                        child: Text('or', style: theme.textTheme.bodySmall),
                       ),
                       const Expanded(child: Divider()),
                     ],
@@ -196,9 +193,9 @@ class _LoginPageState extends State<LoginPage>
                   // ─── Google Sign In ──────────────────────────────────
                   OutlinedButton.icon(
                     onPressed: () {
-                      context
-                          .read<AuthBloc>()
-                          .add(AuthSignInWithGoogleRequested());
+                      context.read<AuthBloc>().add(
+                        AuthSignInWithGoogleRequested(),
+                      );
                     },
                     icon: const Icon(Icons.g_mobiledata, size: 24),
                     label: const Text('Sign in with Google'),
@@ -208,9 +205,9 @@ class _LoginPageState extends State<LoginPage>
                   // ─── Anonymous Sign In ───────────────────────────────
                   TextButton(
                     onPressed: () {
-                      context
-                          .read<AuthBloc>()
-                          .add(AuthSignInAnonymouslyRequested());
+                      context.read<AuthBloc>().add(
+                        AuthSignInAnonymouslyRequested(),
+                      );
                     },
                     child: Text(
                       'Continue as Guest',

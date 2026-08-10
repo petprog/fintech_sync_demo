@@ -18,9 +18,6 @@ class ComputeBalanceUseCase {
     List<Map<String, dynamic>> transactions, {
     bool useIsolate = true,
   }) {
-    return IsolateParser.computeBalance(
-      transactions,
-      useIsolate: useIsolate,
-    );
+    return IsolateParser.computeBalance(transactions, useIsolate: useIsolate);
   }
 }

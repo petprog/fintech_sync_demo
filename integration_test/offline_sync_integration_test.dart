@@ -21,38 +21,40 @@ void main() {
     await database.close();
   });
 
-  testWidgets('Integration: Offline transaction creation writes to Drift DB & Sync Queue atomically',
-      (WidgetTester tester) async {
-    final now = DateTime.now();
-    final newTx = TransactionEntity(
-      id: 'tx-integration-1',
-      amount: 8500.0,
-      currency: 'NGN',
-      type: TransactionType.debit,
-      status: TransactionStatus.pending,
-      description: 'Electricity Bill',
-      createdAt: now,
-      updatedAt: now,
-      syncStatus: SyncStatus.pending,
-    );
+  testWidgets(
+    'Integration: Offline transaction creation writes to Drift DB & Sync Queue atomically',
+    (WidgetTester tester) async {
+      final now = DateTime.now();
+      final newTx = TransactionEntity(
+        id: 'tx-integration-1',
+        amount: 8500.0,
+        currency: 'NGN',
+        type: TransactionType.debit,
+        status: TransactionStatus.pending,
+        description: 'Electricity Bill',
+        createdAt: now,
+        updatedAt: now,
+        syncStatus: SyncStatus.pending,
+      );
 
-    // 1. Create transaction via repository
-    final result = await repo.createTransaction(newTx);
-    expect(result.isRight(), true);
+      // 1. Create transaction via repository
+      final result = await repo.createTransaction(newTx);
+      expect(result.isRight(), true);
 
-    // 2. Query Drift DB directly to verify Outbox pattern write
-    final dbTx = await database.getTransactionById('tx-integration-1');
-    expect(dbTx, isNotNull);
-    expect(dbTx!.amount, 8500.0);
-    expect(dbTx.syncStatus, 'pending');
+      // 2. Query Drift DB directly to verify Outbox pattern write
+      final dbTx = await database.getTransactionById('tx-integration-1');
+      expect(dbTx, isNotNull);
+      expect(dbTx!.amount, 8500.0);
+      expect(dbTx.syncStatus, 'pending');
 
-    // 3. Verify sync queue entry was written atomically in the same transaction
-    final depth = await database.getSyncQueueDepth();
-    expect(depth, 1);
+      // 3. Verify sync queue entry was written atomically in the same transaction
+      final depth = await database.getSyncQueueDepth();
+      expect(depth, 1);
 
-    final queueEntry = await database.getNextSyncEntry();
-    expect(queueEntry, isNotNull);
-    expect(queueEntry!.entityId, 'tx-integration-1');
-    expect(queueEntry.mutationType, 'create');
-  });
+      final queueEntry = await database.getNextSyncEntry();
+      expect(queueEntry, isNotNull);
+      expect(queueEntry!.entityId, 'tx-integration-1');
+      expect(queueEntry.mutationType, 'create');
+    },
+  );
 }

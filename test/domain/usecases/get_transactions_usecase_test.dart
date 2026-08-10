@@ -31,12 +31,15 @@ void main() {
   ];
 
   test('calls repository getTransactions with cursor and limit', () async {
-    when(() => mockRepository.getTransactions(cursor: 'tx-0', limit: 30))
-        .thenAnswer((_) async => Right(testTransactions));
+    when(
+      () => mockRepository.getTransactions(cursor: 'tx-0', limit: 30),
+    ).thenAnswer((_) async => Right(testTransactions));
 
     final result = await useCase(cursor: 'tx-0', limit: 30);
 
     expect(result, Right(testTransactions));
-    verify(() => mockRepository.getTransactions(cursor: 'tx-0', limit: 30)).called(1);
+    verify(
+      () => mockRepository.getTransactions(cursor: 'tx-0', limit: 30),
+    ).called(1);
   });
 }

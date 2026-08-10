@@ -26,12 +26,12 @@ class SecureStorageDatasource {
   final FlutterSecureStorage _storage;
 
   SecureStorageDatasource()
-      : _storage = const FlutterSecureStorage(
-          aOptions: AndroidOptions(),
-          iOptions: IOSOptions(
-            accessibility: KeychainAccessibility.first_unlock_this_device,
-          ),
-        );
+    : _storage = const FlutterSecureStorage(
+        aOptions: AndroidOptions(),
+        iOptions: IOSOptions(
+          accessibility: KeychainAccessibility.first_unlock_this_device,
+        ),
+      );
 
   // ─── Access Token ───────────────────────────────────────────────────
   Future<String?> getAccessToken() =>
@@ -64,18 +64,15 @@ class SecureStorageDatasource {
   Future<void> savePinHash(String pinHash) =>
       _storage.write(key: StorageKeys.pinHash, value: pinHash);
 
-  Future<String?> getPinHash() =>
-      _storage.read(key: StorageKeys.pinHash);
+  Future<String?> getPinHash() => _storage.read(key: StorageKeys.pinHash);
 
-  Future<void> deletePinHash() =>
-      _storage.delete(key: StorageKeys.pinHash);
+  Future<void> deletePinHash() => _storage.delete(key: StorageKeys.pinHash);
 
   // ─── User ID ────────────────────────────────────────────────────────
   Future<void> saveUserId(String userId) =>
       _storage.write(key: StorageKeys.userId, value: userId);
 
-  Future<String?> getUserId() =>
-      _storage.read(key: StorageKeys.userId);
+  Future<String?> getUserId() => _storage.read(key: StorageKeys.userId);
 
   // ─── Clear All ──────────────────────────────────────────────────────
   Future<void> clearAll() => _storage.deleteAll();

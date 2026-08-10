@@ -25,18 +25,22 @@ void main() {
   );
 
   test('signInWithEmail delegates to auth repository', () async {
-    when(() => mockAuthRepo.signInWithEmail('user@test.com', 'pass123'))
-        .thenAnswer((_) async => const Right(testUser));
+    when(
+      () => mockAuthRepo.signInWithEmail('user@test.com', 'pass123'),
+    ).thenAnswer((_) async => const Right(testUser));
 
     final result = await useCase.signInWithEmail('user@test.com', 'pass123');
 
     expect(result, const Right(testUser));
-    verify(() => mockAuthRepo.signInWithEmail('user@test.com', 'pass123')).called(1);
+    verify(
+      () => mockAuthRepo.signInWithEmail('user@test.com', 'pass123'),
+    ).called(1);
   });
 
   test('signInWithGoogle delegates to auth repository', () async {
-    when(() => mockAuthRepo.signInWithGoogle())
-        .thenAnswer((_) async => const Right(testUser));
+    when(
+      () => mockAuthRepo.signInWithGoogle(),
+    ).thenAnswer((_) async => const Right(testUser));
 
     final result = await useCase.signInWithGoogle();
 
@@ -51,8 +55,9 @@ void main() {
       isAnonymous: true,
     );
 
-    when(() => mockAuthRepo.signInAnonymously())
-        .thenAnswer((_) async => const Right(guestUser));
+    when(
+      () => mockAuthRepo.signInAnonymously(),
+    ).thenAnswer((_) async => const Right(guestUser));
 
     final result = await useCase.signInAnonymously();
 

@@ -102,14 +102,17 @@ class ResolveConflictUseCase {
           return Right(_resolveWithLastWriteWins(localVersion, serverVersion));
         case ConflictStrategy.fieldLevelMerge:
           return Right(
-              _resolveWithFieldLevelMerge(localVersion, serverVersion));
+            _resolveWithFieldLevelMerge(localVersion, serverVersion),
+          );
       }
     } catch (e) {
-      return Left(SyncFailure(
-        message: 'Conflict resolution failed: $e',
-        entityId: localVersion.id,
-        type: SyncFailureType.conflict,
-      ));
+      return Left(
+        SyncFailure(
+          message: 'Conflict resolution failed: $e',
+          entityId: localVersion.id,
+          type: SyncFailureType.conflict,
+        ),
+      );
     }
   }
 
@@ -135,7 +138,8 @@ class ResolveConflictUseCase {
         syncStatus: SyncStatus.synced,
         serverVersion: server.serverVersion,
       ),
-      strategyUsed: 'last-write-wins (${winner == local ? "client" : "server"} won)',
+      strategyUsed:
+          'last-write-wins (${winner == local ? "client" : "server"} won)',
     );
   }
 

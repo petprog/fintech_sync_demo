@@ -39,7 +39,8 @@ class TransactionRepositoryImpl implements TransactionRepository {
 
   @override
   Future<Either<Failure, TransactionEntity>> getTransactionById(
-      String id) async {
+    String id,
+  ) async {
     try {
       final item = await _database.getTransactionById(id);
       if (item == null) {
@@ -53,7 +54,8 @@ class TransactionRepositoryImpl implements TransactionRepository {
 
   @override
   Future<Either<Failure, TransactionEntity>> createTransaction(
-      TransactionEntity transaction) async {
+    TransactionEntity transaction,
+  ) async {
     try {
       final now = DateTime.now();
       final entity = transaction.copyWith(
@@ -83,7 +85,8 @@ class TransactionRepositoryImpl implements TransactionRepository {
 
   @override
   Future<Either<Failure, TransactionEntity>> updateTransaction(
-      TransactionEntity transaction) async {
+    TransactionEntity transaction,
+  ) async {
     try {
       final entity = transaction.copyWith(updatedAt: DateTime.now());
       await _database.upsertTransaction(_entityToCompanion(entity));
@@ -96,15 +99,15 @@ class TransactionRepositoryImpl implements TransactionRepository {
   @override
   Stream<List<TransactionEntity>> watchTransactions() {
     return _database.watchAllTransactions().map(
-          (items) => items.map(_itemToEntity).toList(),
-        );
+      (items) => items.map(_itemToEntity).toList(),
+    );
   }
 
   @override
   Stream<TransactionEntity?> watchTransactionById(String id) {
-    return _database.watchTransactionById(id).map(
-          (item) => item != null ? _itemToEntity(item) : null,
-        );
+    return _database
+        .watchTransactionById(id)
+        .map((item) => item != null ? _itemToEntity(item) : null);
   }
 
   // ─── Mapping Helpers ──────────────────────────────────────────────────

@@ -16,11 +16,7 @@ class TransactionRow extends StatelessWidget {
   final TransactionEntity transaction;
   final VoidCallback? onTap;
 
-  const TransactionRow({
-    super.key,
-    required this.transaction,
-    this.onTap,
-  });
+  const TransactionRow({super.key, required this.transaction, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +71,7 @@ class TransactionRow extends StatelessWidget {
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        '·',
-                        style: theme.textTheme.bodySmall,
-                      ),
+                      Text('·', style: theme.textTheme.bodySmall),
                       const SizedBox(width: 6),
                       Text(
                         DateFormatter.formatRelative(transaction.createdAt),
@@ -97,7 +90,9 @@ class TransactionRow extends StatelessWidget {
                 Text(
                   '${isCredit ? '+' : '-'}₦${transaction.amount.toStringAsFixed(2)}',
                   style: theme.textTheme.titleSmall?.copyWith(
-                    color: isCredit ? AppTheme.syncSynced : theme.colorScheme.onSurface,
+                    color: isCredit
+                        ? AppTheme.syncSynced
+                        : theme.colorScheme.onSurface,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

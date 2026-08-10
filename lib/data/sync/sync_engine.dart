@@ -80,26 +80,24 @@ class SyncEngine {
     required MockTransactionDatasource remoteDatasource,
     required ResolveConflictUseCase resolveConflictUseCase,
     Connectivity? connectivity,
-  })  : _database = database,
-        _remoteDatasource = remoteDatasource,
-        _resolveConflictUseCase = resolveConflictUseCase,
-        _connectivity = connectivity ?? Connectivity();
+  }) : _database = database,
+       _remoteDatasource = remoteDatasource,
+       _resolveConflictUseCase = resolveConflictUseCase,
+       _connectivity = connectivity ?? Connectivity();
 
   /// Stream of sync state changes for the UI.
   Stream<SyncState> get stateStream => _stateController.stream;
 
   /// Start listening for connectivity changes and auto-sync.
   void start() {
-    _connectivitySubscription = _connectivity.onConnectivityChanged.listen(
-      (results) {
-        final isConnected = results.any(
-          (r) => r != ConnectivityResult.none,
-        );
-        if (isConnected && !_isSyncing) {
-          drainQueue();
-        }
-      },
-    );
+    _connectivitySubscription = _connectivity.onConnectivityChanged.listen((
+      results,
+    ) {
+      final isConnected = results.any((r) => r != ConnectivityResult.none);
+      if (isConnected && !_isSyncing) {
+        drainQueue();
+      }
+    });
   }
 
   /// Stop listening for connectivity changes.
@@ -125,25 +123,23 @@ class SyncEngine {
       var syncedCount = 0;
       var remaining = totalDepth;
 
-      _emitState(SyncState.syncing(
-        remaining: remaining,
-        total: totalDepth,
-      ));
+      _emitState(SyncState.syncing(remaining: remaining, total: totalDepth));
 
       while (true) {
         // ── Get next queue entry ────────────────────────────────────────
         final entry = await _database.getNextSyncEntry();
         if (entry == null) break;
 
-        _emitState(SyncState.syncing(
-          remaining: remaining,
-          total: totalDepth,
-          currentEntityId: entry.entityId,
-        ));
+        _emitState(
+          SyncState.syncing(
+            remaining: remaining,
+            total: totalDepth,
+            currentEntityId: entry.entityId,
+          ),
+        );
 
         // ── Update transaction sync status to "syncing" ─────────────────
-        await _updateTransactionSyncStatus(
-            entry.entityId, SyncStatus.syncing);
+        await _updateTransactionSyncStatus(entry.entityId, SyncStatus.syncing);
 
         // ── Push to remote API ──────────────────────────────────────────
         try {
@@ -161,8 +157,10 @@ class SyncEngine {
             // ── Success ─────────────────────────────────────────────────
             await _database.removeSyncEntry(entry.localSequence);
             await _updateTransactionSyncStatus(
-                entry.entityId, SyncStatus.synced,
-                serverVersion: result['server_version'] as int?);
+              entry.entityId,
+              SyncStatus.synced,
+              serverVersion: result['server_version'] as int?,
+            );
             syncedCount++;
           } else if (result['conflict'] == true) {
             // ── Conflict detected ───────────────────────────────────────
@@ -175,27 +173,32 @@ class SyncEngine {
             // ── Server rejected — mark as failed ────────────────────────
             await _database.incrementRetryCount(entry.localSequence);
             await _updateTransactionSyncStatus(
-                entry.entityId, SyncStatus.failed);
+              entry.entityId,
+              SyncStatus.failed,
+            );
 
             // Max retries check
             if (entry.retryCount >= 5) {
               await _database.removeSyncEntry(entry.localSequence);
-              _emitState(SyncState.error(
-                message: 'Entry ${entry.entityId} failed after 5 retries',
-                queueDepth: remaining - 1,
-              ));
+              _emitState(
+                SyncState.error(
+                  message: 'Entry ${entry.entityId} failed after 5 retries',
+                  queueDepth: remaining - 1,
+                ),
+              );
             }
           }
         } catch (e) {
           // ── Network error ─────────────────────────────────────────────
           await _database.incrementRetryCount(entry.localSequence);
-          await _updateTransactionSyncStatus(
-              entry.entityId, SyncStatus.failed);
+          await _updateTransactionSyncStatus(entry.entityId, SyncStatus.failed);
           // Don't continue draining — we're probably offline again
-          _emitState(SyncState.error(
-            message: 'Network error: $e',
-            queueDepth: remaining,
-          ));
+          _emitState(
+            SyncState.error(
+              message: 'Network error: $e',
+              queueDepth: remaining,
+            ),
+          );
           break;
         }
 
@@ -203,18 +206,22 @@ class SyncEngine {
       }
 
       stopwatch.stop();
-      _emitState(SyncState.completed(
-        duration: stopwatch.elapsed,
-        syncedCount: syncedCount,
-      ));
+      _emitState(
+        SyncState.completed(
+          duration: stopwatch.elapsed,
+          syncedCount: syncedCount,
+        ),
+      );
 
       // After a short delay, transition back to idle with the final stats
       await Future.delayed(const Duration(seconds: 2));
       final finalDepth = await _database.getSyncQueueDepth();
-      _emitState(SyncState.idle(
-        queueDepth: finalDepth,
-        lastSyncDuration: stopwatch.elapsed,
-      ));
+      _emitState(
+        SyncState.idle(
+          queueDepth: finalDepth,
+          lastSyncDuration: stopwatch.elapsed,
+        ),
+      );
     } catch (e) {
       _emitState(SyncState.error(message: 'Sync engine error: $e'));
     } finally {
@@ -240,8 +247,8 @@ class SyncEngine {
     final serverModel = TransactionModel.fromJson(serverData);
     final localEntity = localModel.toEntity();
     final serverEntity = serverModel.toEntity().copyWith(
-          serverVersion: serverVersion,
-        );
+      serverVersion: serverVersion,
+    );
 
     // Attempt field-level merge resolution
     final result = _resolveConflictUseCase(
@@ -253,33 +260,37 @@ class SyncEngine {
     result.fold(
       (failure) async {
         // Resolution itself failed — mark as conflict
-        await _updateTransactionSyncStatus(
-            entry.entityId, SyncStatus.conflict);
-        _emitState(SyncState.conflict(
-          entityId: entry.entityId,
-          localData: localData,
-          serverData: serverData,
-          conflictingFields: ['unknown'],
-        ));
+        await _updateTransactionSyncStatus(entry.entityId, SyncStatus.conflict);
+        _emitState(
+          SyncState.conflict(
+            entityId: entry.entityId,
+            localData: localData,
+            serverData: serverData,
+            conflictingFields: ['unknown'],
+          ),
+        );
       },
       (conflictResult) async {
         switch (conflictResult) {
           case ConflictResolved(:final mergedTransaction):
-            final mergedModel =
-                TransactionModel.fromEntity(mergedTransaction);
+            final mergedModel = TransactionModel.fromEntity(mergedTransaction);
             await _database.upsertTransaction(
               _transactionModelToCompanion(mergedModel),
             );
             await _database.removeSyncEntry(entry.localSequence);
           case ConflictRequiresManualResolution(:final conflictingFields):
             await _updateTransactionSyncStatus(
-                entry.entityId, SyncStatus.conflict);
-            _emitState(SyncState.conflict(
-              entityId: entry.entityId,
-              localData: localData,
-              serverData: serverData,
-              conflictingFields: conflictingFields,
-            ));
+              entry.entityId,
+              SyncStatus.conflict,
+            );
+            _emitState(
+              SyncState.conflict(
+                entityId: entry.entityId,
+                localData: localData,
+                serverData: serverData,
+                conflictingFields: conflictingFields,
+              ),
+            );
         }
       },
     );
@@ -316,7 +327,8 @@ class SyncEngine {
   }
 
   TransactionItemsCompanion _transactionModelToCompanion(
-      TransactionModel model) {
+    TransactionModel model,
+  ) {
     return TransactionItemsCompanion(
       id: Value(model.id),
       amount: Value(model.amount),

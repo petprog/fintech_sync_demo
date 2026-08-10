@@ -12,23 +12,27 @@ void main() {
   late TransactionRepositoryImpl repository;
 
   setUpAll(() {
-    registerFallbackValue(TransactionItemsCompanion.insert(
-      id: 'dummy',
-      amount: 0.0,
-      type: 'debit',
-      status: 'pending',
-      description: 'dummy',
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
-    ));
-    registerFallbackValue(SyncQueueItemsCompanion.insert(
-      entityId: 'dummy',
-      entityType: 'transaction',
-      mutationType: 'create',
-      payload: '{}',
-      lastKnownServerVersion: 0,
-      createdAt: DateTime.now(),
-    ));
+    registerFallbackValue(
+      TransactionItemsCompanion.insert(
+        id: 'dummy',
+        amount: 0.0,
+        type: 'debit',
+        status: 'pending',
+        description: 'dummy',
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+      ),
+    );
+    registerFallbackValue(
+      SyncQueueItemsCompanion.insert(
+        entityId: 'dummy',
+        entityType: 'transaction',
+        mutationType: 'create',
+        payload: '{}',
+        lastKnownServerVersion: 0,
+        createdAt: DateTime.now(),
+      ),
+    );
   });
 
   setUp(() {
@@ -37,13 +41,16 @@ void main() {
   });
 
   test('getTransactions calls database getTransactionsPaginated', () async {
-    when(() => mockDb.getTransactionsPaginated(cursor: null, limit: 30))
-        .thenAnswer((_) async => []);
+    when(
+      () => mockDb.getTransactionsPaginated(cursor: null, limit: 30),
+    ).thenAnswer((_) async => []);
 
     final result = await repository.getTransactions();
 
     expect(result.isRight(), true);
-    verify(() => mockDb.getTransactionsPaginated(cursor: null, limit: 30)).called(1);
+    verify(
+      () => mockDb.getTransactionsPaginated(cursor: null, limit: 30),
+    ).called(1);
   });
 
   test('createTransaction performs atomic insertAndEnqueueSync', () async {
@@ -59,17 +66,21 @@ void main() {
       updatedAt: now,
     );
 
-    when(() => mockDb.insertTransactionAndEnqueueSync(
-          transaction: any(named: 'transaction'),
-          syncEntry: any(named: 'syncEntry'),
-        )).thenAnswer((_) async {});
+    when(
+      () => mockDb.insertTransactionAndEnqueueSync(
+        transaction: any(named: 'transaction'),
+        syncEntry: any(named: 'syncEntry'),
+      ),
+    ).thenAnswer((_) async {});
 
     final result = await repository.createTransaction(tx);
 
     expect(result.isRight(), true);
-    verify(() => mockDb.insertTransactionAndEnqueueSync(
-          transaction: any(named: 'transaction'),
-          syncEntry: any(named: 'syncEntry'),
-        )).called(1);
+    verify(
+      () => mockDb.insertTransactionAndEnqueueSync(
+        transaction: any(named: 'transaction'),
+        syncEntry: any(named: 'syncEntry'),
+      ),
+    ).called(1);
   });
 }

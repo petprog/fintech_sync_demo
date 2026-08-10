@@ -13,11 +13,7 @@ class ServerException implements Exception {
   final int? statusCode;
   final String? code;
 
-  const ServerException({
-    required this.message,
-    this.statusCode,
-    this.code,
-  });
+  const ServerException({required this.message, this.statusCode, this.code});
 
   @override
   String toString() => 'ServerException($statusCode): $message';

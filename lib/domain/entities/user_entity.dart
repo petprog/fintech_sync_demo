@@ -2,11 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'user_entity.freezed.dart';
 
-enum AuthProvider {
-  email,
-  google,
-  anonymous,
-}
+enum AuthProvider { email, google, anonymous }
 
 /// Domain entity for the authenticated user.
 @freezed

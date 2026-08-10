@@ -6,7 +6,9 @@ import 'package:fintech_sync_demo/data/datasources/local/secure/secure_storage_d
 import 'package:fintech_sync_demo/data/datasources/native/native_security_channel.dart';
 import 'package:fintech_sync_demo/data/repositories/security_repository_impl.dart';
 
-class MockSecureStorageDatasource extends Mock implements SecureStorageDatasource {}
+class MockSecureStorageDatasource extends Mock
+    implements SecureStorageDatasource {}
+
 class MockNativeSecurityChannel extends Mock implements NativeSecurityChannel {}
 
 void main() {
@@ -30,29 +32,39 @@ void main() {
       verify(() => mockSecureStorage.savePinHash(any())).called(1);
     });
 
-    test('verifyPin returns true when entered PIN hash matches stored hash', () async {
-      // First set PIN to compute expected hash
-      String? savedHash;
-      when(() => mockSecureStorage.savePinHash(any())).thenAnswer((inv) async {
-        savedHash = inv.positionalArguments[0] as String;
-      });
+    test(
+      'verifyPin returns true when entered PIN hash matches stored hash',
+      () async {
+        // First set PIN to compute expected hash
+        String? savedHash;
+        when(() => mockSecureStorage.savePinHash(any())).thenAnswer((
+          inv,
+        ) async {
+          savedHash = inv.positionalArguments[0] as String;
+        });
 
-      await repository.setPin('123456');
+        await repository.setPin('123456');
 
-      when(() => mockSecureStorage.getPinHash()).thenAnswer((_) async => savedHash);
+        when(
+          () => mockSecureStorage.getPinHash(),
+        ).thenAnswer((_) async => savedHash);
 
-      final result = await repository.verifyPin('123456');
-      expect(result, const Right(true));
-    });
+        final result = await repository.verifyPin('123456');
+        expect(result, const Right(true));
+      },
+    );
 
     test('verifyCertificate delegates to native security channel', () async {
-      when(() => mockNativeChannel.verifyCertificate('api.demo-fintech.app'))
-          .thenAnswer((_) async => true);
+      when(
+        () => mockNativeChannel.verifyCertificate('api.demo-fintech.app'),
+      ).thenAnswer((_) async => true);
 
       final result = await repository.verifyCertificate('api.demo-fintech.app');
 
       expect(result, const Right(true));
-      verify(() => mockNativeChannel.verifyCertificate('api.demo-fintech.app')).called(1);
+      verify(
+        () => mockNativeChannel.verifyCertificate('api.demo-fintech.app'),
+      ).called(1);
     });
   });
 }

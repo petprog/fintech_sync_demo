@@ -60,19 +60,15 @@ class AuthInterceptor extends Interceptor {
       options.headers[ApiConstants.authorizationHeader] = 'Bearer $newToken';
 
       // Create a new Dio instance to avoid interceptor recursion
-      final retryDio = Dio(BaseOptions(
-        baseUrl: options.baseUrl,
-        headers: options.headers,
-      ));
+      final retryDio = Dio(
+        BaseOptions(baseUrl: options.baseUrl, headers: options.headers),
+      );
 
       final response = await retryDio.request(
         options.path,
         data: options.data,
         queryParameters: options.queryParameters,
-        options: Options(
-          method: options.method,
-          headers: options.headers,
-        ),
+        options: Options(method: options.method, headers: options.headers),
       );
 
       return handler.resolve(response);

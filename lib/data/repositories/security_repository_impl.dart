@@ -17,10 +17,8 @@ class SecurityRepositoryImpl implements SecurityRepository {
   final NativeSecurityChannel _nativeChannel;
   final LocalAuthentication _localAuth;
 
-  SecurityRepositoryImpl(
-    this._secureStorage,
-    this._nativeChannel,
-  ) : _localAuth = LocalAuthentication();
+  SecurityRepositoryImpl(this._secureStorage, this._nativeChannel)
+    : _localAuth = LocalAuthentication();
 
   @override
   Future<Either<Failure, Unit>> setPin(String pin) async {

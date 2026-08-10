@@ -31,10 +31,9 @@ class NativeSecurityChannel {
   /// Throws a `PlatformException` if the native code encounters an error.
   Future<bool> verifyCertificate(String host) async {
     try {
-      final result = await _channel.invokeMethod<bool>(
-        'verifyCertificate',
-        {'host': host},
-      );
+      final result = await _channel.invokeMethod<bool>('verifyCertificate', {
+        'host': host,
+      });
       return result ?? false;
     } on PlatformException catch (_) {
       // Log the error but don't crash — fail closed (reject the connection)

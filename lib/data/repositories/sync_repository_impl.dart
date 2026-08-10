@@ -15,7 +15,9 @@ class SyncRepositoryImpl implements SyncRepository {
   @override
   Future<Either<Failure, SyncQueueEntry>> enqueue(SyncQueueEntry entry) async {
     try {
-      await _database.into(_database.syncQueueItems).insert(
+      await _database
+          .into(_database.syncQueueItems)
+          .insert(
             SyncQueueItemsCompanion.insert(
               entityId: entry.entityId,
               entityType: entry.entityType,

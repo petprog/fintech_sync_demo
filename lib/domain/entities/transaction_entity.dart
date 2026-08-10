@@ -32,18 +32,10 @@ enum SyncStatus {
 }
 
 /// Transaction status from the business domain.
-enum TransactionStatus {
-  pending,
-  completed,
-  failed,
-  refunded,
-}
+enum TransactionStatus { pending, completed, failed, refunded }
 
 /// Transaction type.
-enum TransactionType {
-  credit,
-  debit,
-}
+enum TransactionType { credit, debit }
 
 /// Domain entity for a financial transaction.
 ///

@@ -32,12 +32,14 @@ abstract class TransactionRepository {
   /// The transaction is written to the local DB with SyncStatus.pending
   /// and a sync queue entry is created atomically.
   Future<Either<Failure, TransactionEntity>> createTransaction(
-      TransactionEntity transaction);
+    TransactionEntity transaction,
+  );
 
   /// Update an existing transaction locally.
   /// Creates a sync queue entry for the update mutation.
   Future<Either<Failure, TransactionEntity>> updateTransaction(
-      TransactionEntity transaction);
+    TransactionEntity transaction,
+  );
 
   /// Watch all transactions as a reactive stream (for UI updates).
   Stream<List<TransactionEntity>> watchTransactions();

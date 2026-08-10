@@ -16,37 +16,39 @@ import 'package:fintech_sync_demo/main.dart' as app;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('E2E: Launch app, guest login, view transactions, and toggle theme',
-      (WidgetTester tester) async {
-    // 1. Boot the full application
-    app.main();
-    await tester.pumpAndSettle();
+  testWidgets(
+    'E2E: Launch app, guest login, view transactions, and toggle theme',
+    (WidgetTester tester) async {
+      // 1. Boot the full application
+      app.main();
+      await tester.pumpAndSettle();
 
-    // 2. Verify Login Page rendered
-    expect(find.text('FinSync'), findsOneWidget);
-    expect(find.text('Continue as Guest'), findsOneWidget);
+      // 2. Verify Login Page rendered
+      expect(find.text('FinSync'), findsOneWidget);
+      expect(find.text('Continue as Guest'), findsOneWidget);
 
-    // 3. Tap "Continue as Guest"
-    await tester.tap(find.text('Continue as Guest'));
-    await tester.pumpAndSettle();
+      // 3. Tap "Continue as Guest"
+      await tester.tap(find.text('Continue as Guest'));
+      await tester.pumpAndSettle();
 
-    // 4. Verify Dashboard Page loaded
-    expect(find.text('Total Balance'), findsOneWidget);
-    expect(find.text('Hello, Guest User'), findsOneWidget);
+      // 4. Verify Dashboard Page loaded
+      expect(find.text('Total Balance'), findsOneWidget);
+      expect(find.text('Hello, Guest User'), findsOneWidget);
 
-    // 5. Navigate to Transactions Page via Bottom Navigation
-    await tester.tap(find.text('Transactions'));
-    await tester.pumpAndSettle();
+      // 5. Navigate to Transactions Page via Bottom Navigation
+      await tester.tap(find.text('Transactions'));
+      await tester.pumpAndSettle();
 
-    // 6. Verify Transactions Page loaded
-    expect(find.text('Transactions'), findsOneWidget);
+      // 6. Verify Transactions Page loaded
+      expect(find.text('Transactions'), findsOneWidget);
 
-    // 7. Navigate to Settings Page
-    await tester.tap(find.text('Settings'));
-    await tester.pumpAndSettle();
+      // 7. Navigate to Settings Page
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
 
-    // 8. Verify Settings Page loaded
-    expect(find.text('Settings'), findsOneWidget);
-    expect(find.text('Appearance'), findsOneWidget);
-  });
+      // 8. Verify Settings Page loaded
+      expect(find.text('Settings'), findsOneWidget);
+      expect(find.text('Appearance'), findsOneWidget);
+    },
+  );
 }

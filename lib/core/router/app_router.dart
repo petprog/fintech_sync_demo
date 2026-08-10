@@ -169,9 +169,7 @@ class _TransactionDetailPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Transaction $id')),
-      body: Center(
-        child: Text('Transaction detail for $id'),
-      ),
+      body: Center(child: Text('Transaction detail for $id')),
     );
   }
 }

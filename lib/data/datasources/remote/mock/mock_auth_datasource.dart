@@ -41,7 +41,8 @@ class MockAuthDatasource {
       id: _uuid.v4(),
       email: 'demo.user@gmail.com',
       displayName: 'Demo User',
-      photoUrl: 'https://ui-avatars.com/api/?name=Demo+User&background=00D09E&color=fff',
+      photoUrl:
+          'https://ui-avatars.com/api/?name=Demo+User&background=00D09E&color=fff',
       authProvider: 'google',
     );
 

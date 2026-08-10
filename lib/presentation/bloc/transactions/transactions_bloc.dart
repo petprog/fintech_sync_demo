@@ -70,8 +70,14 @@ class TransactionsState extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [transactions, isLoading, isLoadingMore, hasReachedEnd, errorMessage, lastCursor];
+  List<Object?> get props => [
+    transactions,
+    isLoading,
+    isLoadingMore,
+    hasReachedEnd,
+    errorMessage,
+    lastCursor,
+  ];
 }
 
 // ─── Bloc ───────────────────────────────────────────────────────────────────
@@ -97,23 +103,23 @@ class TransactionsBloc extends Bloc<TransactionsEvent, TransactionsState> {
 
     final result = await _repository.getTransactions();
     result.fold(
-      (failure) => emit(state.copyWith(
-        isLoading: false,
-        errorMessage: failure.message,
-      )),
+      (failure) =>
+          emit(state.copyWith(isLoading: false, errorMessage: failure.message)),
       (transactions) {
-        emit(state.copyWith(
-          isLoading: false,
-          transactions: transactions,
-          hasReachedEnd: transactions.length < 30,
-          lastCursor: transactions.isNotEmpty ? transactions.last.id : null,
-        ));
+        emit(
+          state.copyWith(
+            isLoading: false,
+            transactions: transactions,
+            hasReachedEnd: transactions.length < 30,
+            lastCursor: transactions.isNotEmpty ? transactions.last.id : null,
+          ),
+        );
 
         // Start watching for real-time updates
         _watchSubscription?.cancel();
         _watchSubscription = _repository.watchTransactions().listen(
-              (txs) => add(TransactionsStreamUpdated(txs)),
-            );
+          (txs) => add(TransactionsStreamUpdated(txs)),
+        );
       },
     );
   }
@@ -126,22 +132,22 @@ class TransactionsBloc extends Bloc<TransactionsEvent, TransactionsState> {
 
     emit(state.copyWith(isLoadingMore: true));
 
-    final result = await _repository.getTransactions(
-      cursor: state.lastCursor,
-    );
+    final result = await _repository.getTransactions(cursor: state.lastCursor);
 
     result.fold(
-      (failure) => emit(state.copyWith(
-        isLoadingMore: false,
-        errorMessage: failure.message,
-      )),
-      (newTransactions) => emit(state.copyWith(
-        isLoadingMore: false,
-        transactions: [...state.transactions, ...newTransactions],
-        hasReachedEnd: newTransactions.length < 30,
-        lastCursor:
-            newTransactions.isNotEmpty ? newTransactions.last.id : state.lastCursor,
-      )),
+      (failure) => emit(
+        state.copyWith(isLoadingMore: false, errorMessage: failure.message),
+      ),
+      (newTransactions) => emit(
+        state.copyWith(
+          isLoadingMore: false,
+          transactions: [...state.transactions, ...newTransactions],
+          hasReachedEnd: newTransactions.length < 30,
+          lastCursor: newTransactions.isNotEmpty
+              ? newTransactions.last.id
+              : state.lastCursor,
+        ),
+      ),
     );
   }
 
@@ -152,11 +158,13 @@ class TransactionsBloc extends Bloc<TransactionsEvent, TransactionsState> {
     final result = await _repository.getTransactions();
     result.fold(
       (failure) => emit(state.copyWith(errorMessage: failure.message)),
-      (transactions) => emit(state.copyWith(
-        transactions: transactions,
-        hasReachedEnd: transactions.length < 30,
-        lastCursor: transactions.isNotEmpty ? transactions.last.id : null,
-      )),
+      (transactions) => emit(
+        state.copyWith(
+          transactions: transactions,
+          hasReachedEnd: transactions.length < 30,
+          lastCursor: transactions.isNotEmpty ? transactions.last.id : null,
+        ),
+      ),
     );
   }
 

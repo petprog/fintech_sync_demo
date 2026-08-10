@@ -21,7 +21,9 @@ void main() {
   setUp(() {
     mockAuthRepo = MockAuthRepository();
     when(() => mockAuthRepo.getCurrentUser()).thenAnswer((_) async => null);
-    when(() => mockAuthRepo.watchAuthState()).thenAnswer((_) => const Stream.empty());
+    when(
+      () => mockAuthRepo.watchAuthState(),
+    ).thenAnswer((_) => const Stream.empty());
 
     authBloc = AuthBloc(mockAuthRepo);
     appRouter = AppRouter(authBloc: authBloc);
@@ -31,44 +33,47 @@ void main() {
     authBloc.close();
   });
 
-  testWidgets('Deep link while logged out redirects to /login and resumes post-auth',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(
-      MaterialApp.router(
-        routerConfig: appRouter.router,
-      ),
-    );
+  testWidgets(
+    'Deep link while logged out redirects to /login and resumes post-auth',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp.router(routerConfig: appRouter.router),
+      );
 
-    // Initial state: unauthenticated, redirected to login page
-    await tester.pumpAndSettle();
-    expect(find.text('Sign In'), findsWidgets);
+      // Initial state: unauthenticated, redirected to login page
+      await tester.pumpAndSettle();
+      expect(find.text('Sign In'), findsWidgets);
 
-    // Simulate deep link navigation while logged out
-    appRouter.router.go('/transaction/tx-999');
-    await tester.pumpAndSettle();
+      // Simulate deep link navigation while logged out
+      appRouter.router.go('/transaction/tx-999');
+      await tester.pumpAndSettle();
 
-    // Guard should keep user on /login since not authenticated
-    expect(find.text('Sign In'), findsWidgets);
+      // Guard should keep user on /login since not authenticated
+      expect(find.text('Sign In'), findsWidgets);
 
-    // Simulate successful authentication
-    const user = UserEntity(
-      id: 'user-777',
-      email: 'user@test.com',
-      displayName: 'Authenticated User',
-      authProvider: AuthProvider.email,
-    );
+      // Simulate successful authentication
+      const user = UserEntity(
+        id: 'user-777',
+        email: 'user@test.com',
+        displayName: 'Authenticated User',
+        authProvider: AuthProvider.email,
+      );
 
-    when(() => mockAuthRepo.signInWithEmail(any(), any()))
-        .thenAnswer((_) async => const Right(user));
+      when(
+        () => mockAuthRepo.signInWithEmail(any(), any()),
+      ).thenAnswer((_) async => const Right(user));
 
-    authBloc.add(const AuthSignInWithEmailRequested('user@test.com', 'pass123'));
-    await tester.pumpAndSettle();
+      authBloc.add(
+        const AuthSignInWithEmailRequested('user@test.com', 'pass123'),
+      );
+      await tester.pumpAndSettle();
 
-    // Force router refresh on auth state change
-    appRouter.router.refresh();
-    await tester.pumpAndSettle();
+      // Force router refresh on auth state change
+      appRouter.router.refresh();
+      await tester.pumpAndSettle();
 
-    // After auth, router should resume pending deep link -> /transaction/tx-999
-    expect(find.textContaining('Transaction tx-999'), findsOneWidget);
-  });
+      // After auth, router should resume pending deep link -> /transaction/tx-999
+      expect(find.textContaining('Transaction tx-999'), findsOneWidget);
+    },
+  );
 }

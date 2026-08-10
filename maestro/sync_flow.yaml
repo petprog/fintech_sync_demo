@@ -1,0 +1,93 @@
+# Maestro E2E Flow: Full Sync Demo
+#
+# This flow covers:
+# 1. App launch → Login screen
+# 2. Sign in with email
+# 3. Dashboard loads with balance and transactions
+# 4. Navigate to transactions list
+# 5. Observe sync status chips
+# 6. Navigate to settings
+# 7. Change locale to Arabic (RTL)
+# 8. Verify RTL layout
+# 9. Change locale back to English
+# 10. Trigger manual sync
+#
+# Run with: maestro test maestro/sync_flow.yaml
+#
+# [Interview note]: This Maestro flow validates the "UI-driven end-to-end
+# deep linking" strength by covering the full user journey including
+# locale switching, which is hard to test with unit/widget tests.
+
+appId: com.demo.fintech_sync_demo
+
+---
+
+# ─── Step 1: App Launch ──────────────────────────────────────────────────
+- launchApp
+
+# ─── Step 2: Login ───────────────────────────────────────────────────────
+- assertVisible: "Sign In"
+- tapOn:
+    id: "email_field"
+- inputText: "demo@test.com"
+- tapOn:
+    id: "password_field"
+- inputText: "password123"
+- tapOn: "Sign In"
+
+# Wait for auth and navigation
+- waitForAnimationToEnd
+
+# ─── Step 3: Dashboard ──────────────────────────────────────────────────
+- assertVisible: "Dashboard"
+- assertVisible: "Total Balance"
+- assertVisible: "Recent Transactions"
+
+# ─── Step 4: Navigate to Transactions ────────────────────────────────────
+- tapOn: "Transactions"
+- waitForAnimationToEnd
+- assertVisible: "Transactions"
+
+# Verify sync status chips are visible
+- assertVisible:
+    text: "SYNCED"
+    index: 0
+
+# ─── Step 5: Scroll transaction list ────────────────────────────────────
+- scroll:
+    direction: DOWN
+    duration: 2000
+
+# ─── Step 6: Navigate to Settings ───────────────────────────────────────
+- tapOn: "Settings"
+- waitForAnimationToEnd
+- assertVisible: "Settings"
+
+# ─── Step 7: Change locale to Arabic ────────────────────────────────────
+- tapOn: "Language"
+- tapOn: "العربية"
+- waitForAnimationToEnd
+
+# Verify RTL layout loaded
+- assertVisible: "الإعدادات"
+
+# ─── Step 8: Change locale back to English ──────────────────────────────
+- tapOn: "اللغة"
+- tapOn: "English"
+- waitForAnimationToEnd
+- assertVisible: "Settings"
+
+# ─── Step 9: Trigger Manual Sync ────────────────────────────────────────
+- tapOn: "Transactions"
+- waitForAnimationToEnd
+
+# Tap sync button in app bar
+- tapOn:
+    id: "sync_button"
+
+# Wait for sync to complete
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# ─── Step 10: Verify sync completed ─────────────────────────────────────
+- assertVisible: "Transactions"

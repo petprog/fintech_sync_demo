@@ -1,0 +1,93 @@
+# ─── Code Generation (Freezed, Injectable, JsonSerializable, Drift, GoRouter) ──
+*.freezed.dart
+*.g.dart
+*.config.dart
+*.gr.dart
+*.gen.dart
+*.mocks.dart
+
+# ─── Flutter / Dart Build Artifacts ──────────────────────────────────────────
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+doc/api/
+lcov.info
+
+# ─── Environment & Security Secrets ───────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cer
+*.crt
+*.p12
+*.pfx
+*.keystore
+*.jks
+
+# ─── Local Database & Storage Files ───────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+*.hive
+
+# ─── Android Artifacts ────────────────────────────────────────────────────────
+.gradle/
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/local.properties
+/android/.gradle
+/android/captures/
+/android/app/build/
+
+# ─── iOS & macOS / Xcode Artifacts ───────────────────────────────────────────
+.DS_Store
+.atom/
+.build/
+.history
+.svn/
+.swiftpm/
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/Flutter.framework
+/ios/Flutter/Flutter.podspec
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/app.flx
+/ios/Flutter/app.zip
+/ios/Flutter/flutter_assets/
+/ios/Flutter/flutter_export_environment.sh
+/ios/Runner.xcworkspace/xcuserdata/
+/ios/Runner.xcodeproj/project.xcworkspace/xcuserdata/
+/ios/Runner.xcodeproj/xcuserdata/
+/ios/DerivedData/
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+
+# ─── IDE & Text Editor Configuration ──────────────────────────────────────────
+*.class
+*.pyc
+*.swp
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# ─── Shorebird & OTA Artifacts ────────────────────────────────────────────────
+.shorebird/
+shorebird_releases/
+
+# ─── Symbolication & Obfuscation Maps ─────────────────────────────────────────
+app.*.symbols
+app.*.map.json

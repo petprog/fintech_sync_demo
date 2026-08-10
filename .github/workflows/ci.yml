@@ -1,0 +1,159 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+# ─── Interview note ────────────────────────────────────────────────────────
+# This CI pipeline demonstrates the analyze → test → build progression.
+# Each job depends on the previous one passing, ensuring we don't waste
+# build minutes on code that doesn't pass analysis or tests.
+#
+# For a full IPA build, you'd need:
+# - A macOS runner (macos-latest)
+# - Code signing certificates in GitHub Secrets
+# - Provisioning profiles uploaded via match or manual export
+# - Fastlane for the signing/build orchestration
+
+jobs:
+  # ─── Step 1: Static Analysis ───────────────────────────────────────────
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Run analyzer
+        run: flutter analyze --no-fatal-infos
+
+      - name: Check formatting
+        run: dart format --set-exit-if-changed .
+
+  # ─── Step 2: Unit & Widget Tests ───────────────────────────────────────
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: analyze
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Run tests with coverage
+        run: flutter test --coverage
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+        with:
+          files: coverage/lcov.info
+
+  # ─── Step 3: Build APK (Android) ──────────────────────────────────────
+  build-android:
+    name: Build APK
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Build APK (release)
+        run: |
+          flutter build apk --release \
+            --obfuscate \
+            --split-debug-info=build/debug-info
+
+      # [Interview note — Obfuscation]:
+      # --obfuscate renames Dart symbols to meaningless names in the release
+      # binary. --split-debug-info extracts the symbol map so we can still
+      # read crash reports. Without split-debug-info, crash stacks would be
+      # unreadable. The debug-info directory should be uploaded to Crashlytics
+      # or stored securely for symbolication.
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload debug symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-symbols
+          path: build/debug-info/
+
+  # ─── Step 4: Build IPA (iOS) — Documented ─────────────────────────────
+  # NOTE: Full IPA builds require:
+  # - macos-latest runner
+  # - Apple Developer account
+  # - Code signing certificates stored in GitHub Secrets
+  # - Provisioning profiles
+  #
+  # Uncomment and configure when ready for iOS CI:
+  #
+  # build-ios:
+  #   name: Build IPA
+  #   runs-on: macos-latest
+  #   needs: test
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: subosito/flutter-action@v2
+  #       with:
+  #         channel: stable
+  #     - name: Install CocoaPods
+  #       run: gem install cocoapods
+  #     - name: Get dependencies
+  #       run: flutter pub get
+  #     - name: Generate code
+  #       run: dart run build_runner build --delete-conflicting-outputs
+  #     - name: Build IPA
+  #       run: |
+  #         flutter build ipa --release \
+  #           --obfuscate \
+  #           --split-debug-info=build/debug-info \
+  #           --export-options-plist=ios/ExportOptions.plist

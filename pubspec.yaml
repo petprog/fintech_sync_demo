@@ -1,0 +1,103 @@
+name: fintech_sync_demo
+description: >
+  A production-quality Flutter fintech POC demonstrating offline-first data sync,
+  conflict resolution, performance profiling, security, deep linking, localization,
+  native platform integration, and CI/CD best practices.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+# ─── Dependencies ────────────────────────────────────────────────────────────
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.8
+  cached_network_image: ^3.4.1
+  google_fonts: ^8.2.1
+
+  # State Management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.1.0
+
+  # Dependency Injection
+  get_it: ^9.2.1
+  injectable: ^3.0.0
+
+  # Networking
+  dio: ^5.11.0
+  connectivity_plus: ^7.3.1
+
+  # Functional Programming
+  dartz: ^0.10.1
+
+  # Routing
+  go_router: ^17.4.0
+
+  # Internationalization
+  intl: ^0.20.2
+
+  # Code Generation Annotations
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
+
+  # Local Storage — Tier 1: Secure (Keychain/Keystore)
+  flutter_secure_storage: ^11.0.0
+
+  # Local Storage — Tier 2: Structured (SQLite via Drift)
+  drift: ^2.34.3
+  sqlite3_flutter_libs: ^0.5.24
+
+  # Local Storage — Tier 3: Fast KV Cache (Hive CE)
+  hive_ce_flutter: ^2.3.4
+  hive_ce: ^2.19.3
+
+  # Firebase
+  firebase_core: ^4.13.0
+  firebase_auth: ^6.5.7
+  cloud_firestore: ^6.8.0
+  firebase_messaging: ^16.5.0
+  firebase_crashlytics: ^5.2.7
+  firebase_performance: ^0.11.4+6
+
+  # Biometrics
+  local_auth: ^3.0.2
+
+  # Utilities
+  crypto: ^3.0.7
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  uuid: ^4.5.1
+
+# ─── Dev Dependencies ────────────────────────────────────────────────────────
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+  # Linting
+  flutter_lints: ^6.0.0
+
+  # Testing
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+
+  # Code Generation
+  build_runner: ^2.15.1
+  freezed: ^3.2.3
+  json_serializable: ^6.11.1
+  injectable_generator: ^3.0.2
+  hive_ce_generator: ^1.11.0
+  go_router_builder: ^4.0.1
+  drift_dev: ^2.34.0
+
+# ─── Flutter Config ──────────────────────────────────────────────────────────
+flutter:
+  uses-material-design: true
+  generate: true

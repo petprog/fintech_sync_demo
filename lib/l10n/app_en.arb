@@ -1,0 +1,81 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "FinSync",
+  "loginTitle": "Sign In",
+  "loginEmailLabel": "Email",
+  "loginPasswordLabel": "Password",
+  "loginSignInButton": "Sign In",
+  "loginGoogleButton": "Sign in with Google",
+  "loginGuestButton": "Continue as Guest",
+  "loginSecurityNote": "TLS 1.2+ enforced · Certificate pinned · Secrets in Keychain",
+
+  "dashboardTitle": "Dashboard",
+  "dashboardGreeting": "Hello, {name}",
+  "@dashboardGreeting": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dashboardSubtitle": "Your financial overview",
+  "dashboardTotalBalance": "Total Balance",
+  "dashboardSend": "Send",
+  "dashboardReceive": "Receive",
+  "dashboardHistory": "History",
+  "dashboardMore": "More",
+  "dashboardRecentTransactions": "Recent Transactions",
+  "dashboardSeeAll": "See all",
+
+  "transactionsTitle": "Transactions",
+  "transactionsEmpty": "No transactions yet",
+  "transactionsAllLoaded": "All transactions loaded",
+
+  "syncStatusPending": "PENDING",
+  "syncStatusSyncing": "SYNCING",
+  "syncStatusSynced": "SYNCED",
+  "syncStatusConflict": "CONFLICT",
+  "syncStatusFailed": "FAILED",
+
+  "conflictTitle": "Sync Conflict",
+  "conflictSubtitle": "This transaction was modified on another device",
+  "conflictKeepMine": "Keep Mine",
+  "conflictAcceptServer": "Accept Server",
+  "conflictYourVersion": "Your version",
+  "conflictServerVersion": "Server version",
+
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsDarkMode": "Dark Mode",
+  "settingsLanguage": "Language",
+  "settingsSecurity": "Security",
+  "settingsChangePin": "Change PIN",
+  "settingsBiometric": "Biometric Authentication",
+  "settingsDeveloper": "Developer",
+  "settingsPerfOverlay": "Performance Overlay",
+  "settingsPerfOverlayDesc": "Show FPS and GPU raster time",
+  "settingsIsolate": "Use Isolate for Compute",
+  "settingsIsolateDesc": "Toggle main-thread vs background isolate",
+  "settingsOptimized": "Optimized Rendering",
+  "settingsOptimizedDesc": "BlocSelector + RepaintBoundary",
+  "settingsAbout": "About",
+  "settingsVersion": "App Version",
+  "settingsSignOut": "Sign Out",
+
+  "pinSetupTitle": "Set up PIN",
+  "pinSetupSubtitle": "Create a 6-digit PIN to secure your wallet",
+  "pinConfirmTitle": "Confirm PIN",
+  "pinEnterTitle": "Enter PIN",
+
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorNetwork": "No internet connection",
+  "errorAuth": "Authentication failed",
+
+  "currencyNGN": "₦",
+  "currencyFormatAmount": "{symbol}{amount}",
+  "@currencyFormatAmount": {
+    "placeholders": {
+      "symbol": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  }
+}

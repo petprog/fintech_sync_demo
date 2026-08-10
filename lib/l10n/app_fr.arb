@@ -1,0 +1,81 @@
+{
+  "@@locale": "fr",
+
+  "appTitle": "FinSync",
+  "loginTitle": "Connexion",
+  "loginEmailLabel": "E-mail",
+  "loginPasswordLabel": "Mot de passe",
+  "loginSignInButton": "Se connecter",
+  "loginGoogleButton": "Se connecter avec Google",
+  "loginGuestButton": "Continuer en tant qu'invité",
+  "loginSecurityNote": "TLS 1.2+ appliqué · Certificat épinglé · Secrets dans le trousseau",
+
+  "dashboardTitle": "Tableau de bord",
+  "dashboardGreeting": "Bonjour, {name}",
+  "@dashboardGreeting": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dashboardSubtitle": "Votre aperçu financier",
+  "dashboardTotalBalance": "Solde total",
+  "dashboardSend": "Envoyer",
+  "dashboardReceive": "Recevoir",
+  "dashboardHistory": "Historique",
+  "dashboardMore": "Plus",
+  "dashboardRecentTransactions": "Transactions récentes",
+  "dashboardSeeAll": "Voir tout",
+
+  "transactionsTitle": "Transactions",
+  "transactionsEmpty": "Aucune transaction pour le moment",
+  "transactionsAllLoaded": "Toutes les transactions chargées",
+
+  "syncStatusPending": "EN ATTENTE",
+  "syncStatusSyncing": "SYNCHRONISATION",
+  "syncStatusSynced": "SYNCHRONISÉ",
+  "syncStatusConflict": "CONFLIT",
+  "syncStatusFailed": "ÉCHOUÉ",
+
+  "conflictTitle": "Conflit de synchronisation",
+  "conflictSubtitle": "Cette transaction a été modifiée sur un autre appareil",
+  "conflictKeepMine": "Garder le mien",
+  "conflictAcceptServer": "Accepter le serveur",
+  "conflictYourVersion": "Votre version",
+  "conflictServerVersion": "Version du serveur",
+
+  "settingsTitle": "Paramètres",
+  "settingsAppearance": "Apparence",
+  "settingsDarkMode": "Mode sombre",
+  "settingsLanguage": "Langue",
+  "settingsSecurity": "Sécurité",
+  "settingsChangePin": "Changer le PIN",
+  "settingsBiometric": "Authentification biométrique",
+  "settingsDeveloper": "Développeur",
+  "settingsPerfOverlay": "Superposition de performance",
+  "settingsPerfOverlayDesc": "Afficher FPS et temps de rastérisation GPU",
+  "settingsIsolate": "Utiliser Isolate pour le calcul",
+  "settingsIsolateDesc": "Basculer entre thread principal et isolate en arrière-plan",
+  "settingsOptimized": "Rendu optimisé",
+  "settingsOptimizedDesc": "BlocSelector + RepaintBoundary",
+  "settingsAbout": "À propos",
+  "settingsVersion": "Version de l'application",
+  "settingsSignOut": "Se déconnecter",
+
+  "pinSetupTitle": "Configurer le PIN",
+  "pinSetupSubtitle": "Créez un PIN à 6 chiffres pour sécuriser votre portefeuille",
+  "pinConfirmTitle": "Confirmer le PIN",
+  "pinEnterTitle": "Entrer le PIN",
+
+  "errorGeneric": "Une erreur est survenue. Veuillez réessayer.",
+  "errorNetwork": "Pas de connexion Internet",
+  "errorAuth": "Échec de l'authentification",
+
+  "currencyNGN": "₦",
+  "currencyFormatAmount": "{symbol}{amount}",
+  "@currencyFormatAmount": {
+    "placeholders": {
+      "symbol": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  }
+}

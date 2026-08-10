@@ -1,0 +1,81 @@
+{
+  "@@locale": "ar",
+
+  "appTitle": "فين سينك",
+  "loginTitle": "تسجيل الدخول",
+  "loginEmailLabel": "البريد الإلكتروني",
+  "loginPasswordLabel": "كلمة المرور",
+  "loginSignInButton": "تسجيل الدخول",
+  "loginGoogleButton": "تسجيل الدخول بواسطة جوجل",
+  "loginGuestButton": "المتابعة كضيف",
+  "loginSecurityNote": "TLS 1.2+ مفعّل · شهادة مثبتة · الأسرار في سلسلة المفاتيح",
+
+  "dashboardTitle": "لوحة التحكم",
+  "dashboardGreeting": "مرحباً، {name}",
+  "@dashboardGreeting": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dashboardSubtitle": "نظرتك المالية العامة",
+  "dashboardTotalBalance": "الرصيد الإجمالي",
+  "dashboardSend": "إرسال",
+  "dashboardReceive": "استقبال",
+  "dashboardHistory": "السجل",
+  "dashboardMore": "المزيد",
+  "dashboardRecentTransactions": "المعاملات الأخيرة",
+  "dashboardSeeAll": "عرض الكل",
+
+  "transactionsTitle": "المعاملات",
+  "transactionsEmpty": "لا توجد معاملات بعد",
+  "transactionsAllLoaded": "تم تحميل جميع المعاملات",
+
+  "syncStatusPending": "قيد الانتظار",
+  "syncStatusSyncing": "جاري المزامنة",
+  "syncStatusSynced": "تمت المزامنة",
+  "syncStatusConflict": "تعارض",
+  "syncStatusFailed": "فشل",
+
+  "conflictTitle": "تعارض في المزامنة",
+  "conflictSubtitle": "تم تعديل هذه المعاملة على جهاز آخر",
+  "conflictKeepMine": "الاحتفاظ بنسختي",
+  "conflictAcceptServer": "قبول نسخة الخادم",
+  "conflictYourVersion": "نسختك",
+  "conflictServerVersion": "نسخة الخادم",
+
+  "settingsTitle": "الإعدادات",
+  "settingsAppearance": "المظهر",
+  "settingsDarkMode": "الوضع الداكن",
+  "settingsLanguage": "اللغة",
+  "settingsSecurity": "الأمان",
+  "settingsChangePin": "تغيير رمز PIN",
+  "settingsBiometric": "المصادقة البيومترية",
+  "settingsDeveloper": "المطوّر",
+  "settingsPerfOverlay": "شاشة الأداء",
+  "settingsPerfOverlayDesc": "عرض معدل الإطارات ووقت معالجة GPU",
+  "settingsIsolate": "استخدام Isolate للحساب",
+  "settingsIsolateDesc": "التبديل بين الخيط الرئيسي و Isolate في الخلفية",
+  "settingsOptimized": "العرض المُحسّن",
+  "settingsOptimizedDesc": "BlocSelector + RepaintBoundary",
+  "settingsAbout": "حول التطبيق",
+  "settingsVersion": "إصدار التطبيق",
+  "settingsSignOut": "تسجيل الخروج",
+
+  "pinSetupTitle": "إعداد رمز PIN",
+  "pinSetupSubtitle": "أنشئ رمز PIN مكوّن من ٦ أرقام لتأمين محفظتك",
+  "pinConfirmTitle": "تأكيد رمز PIN",
+  "pinEnterTitle": "أدخل رمز PIN",
+
+  "errorGeneric": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+  "errorNetwork": "لا يوجد اتصال بالإنترنت",
+  "errorAuth": "فشل المصادقة",
+
+  "currencyNGN": "₦",
+  "currencyFormatAmount": "{symbol}{amount}",
+  "@currencyFormatAmount": {
+    "placeholders": {
+      "symbol": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  }
+}

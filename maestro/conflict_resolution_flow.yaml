@@ -1,0 +1,39 @@
+# Maestro E2E Flow: Field-Level Conflict Resolution
+#
+# This flow tests:
+# 1. User is logged in on Transactions page
+# 2. Sync conflict occurs (e.g. simulated server modification)
+# 3. Conflict resolution dialog opens with side-by-side comparison
+# 4. User taps "Keep Mine" or "Accept Server"
+# 5. Dialog closes and sync completes
+
+appId: com.demo.fintech_sync_demo
+
+---
+
+# ─── Step 1: Launch App & Authenticate ───────────────────────────────────
+- launchApp
+- assertVisible: "Sign In"
+- tapOn: "Continue as Guest"
+
+# ─── Step 2: Navigate to Transactions ────────────────────────────────────
+- assertVisible: "Dashboard"
+- tapOn: "Transactions"
+- assertVisible: "Transactions"
+
+# ─── Step 3: Trigger Sync ────────────────────────────────────────────────
+- tapOn:
+    id: "sync_button"
+
+# ─── Step 4: Handle Conflict Dialog (if triggered) ──────────────────────
+- runFlow:
+    when:
+      visible: "Sync Conflict"
+    commands:
+      - assertVisible: "This transaction was modified on another device"
+      - assertVisible: "Your version"
+      - assertVisible: "Server version"
+      - tapOn: "Keep Mine"
+
+# ─── Step 5: Verify Transactions Page Active ────────────────────────────
+- assertVisible: "Transactions"

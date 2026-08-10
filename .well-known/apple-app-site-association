@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAM_ID.com.demo.fintechSync"],
+        "components": [
+          {
+            "/": "/transaction/*",
+            "comment": "Deep link to transaction detail"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["TEAM_ID.com.demo.fintechSync"]
+  }
+}

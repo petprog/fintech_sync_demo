@@ -1,0 +1,31 @@
+# Maestro E2E Flow: Deep Link Authentication Guard
+#
+# This flow tests:
+# 1. Open app via deep link (myapp://transaction/tx-999) while unauthenticated
+# 2. App redirects to login page
+# 3. Enter credentials and sign in
+# 4. App navigates automatically to target transaction screen post-authentication
+
+appId: com.demo.fintech_sync_demo
+
+---
+
+# ─── Step 1: Open Deep Link ──────────────────────────────────────────────
+- openLink: "myapp://transaction/tx-999"
+
+# ─── Step 2: Verify Logged Out Redirect to Login Page ────────────────────
+- assertVisible: "Sign In"
+- assertVisible: "Email"
+
+# ─── Step 3: Authenticate ────────────────────────────────────────────────
+- tapOn:
+    id: "email_field"
+- inputText: "user@demo.com"
+- tapOn:
+    id: "password_field"
+- inputText: "password123"
+- tapOn: "Sign In"
+
+# ─── Step 4: Verify Navigation Resumed to Deep Link Target ───────────────
+- waitForAnimationToEnd
+- assertVisible: "Transaction tx-999"
